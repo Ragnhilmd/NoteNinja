@@ -1,0 +1,46 @@
+# Use an official Node.js image. Adjust the version if needed.
+image: node:18-alpine
+
+# Define the stages of the pipeline.
+stages:
+  - test
+  - build
+  - deploy
+
+# Cache node_modules to speed up subsequent jobs.
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+# --- Test Stage ---
+test:
+  stage: test
+  script:
+    # Install dependencies
+    - npm ci
+    # (Optional) Run a linter if you have one configured
+    - npm run lint
+    # Run your tests (make sure you have a "test" script in package.json)
+    - npm run test
+  # Run tests on all branches.
+  only:
+    - branches
+
+# --- Build Stage ---
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+  # Save the build output as artifacts. Adjust the paths as necessary.
+  artifacts:
+    paths:
+      - .next
+      # If you’re using next export for a static site, include the output folder (e.g., "out")
+      # - out
+    expire_in: 1 week
+  # Typically you build the app from your main branch.
+  only:
+    - main
+
