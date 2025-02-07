@@ -1,5 +1,11 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { 
+    Card, 
+    CardContent, 
+    CardDescription, 
+    CardFooter, 
+    CardHeader, 
+    CardTitle } from "@/components/ui/card"
 import Link from "next/link"
 import { Mail } from "lucide-react"
 
@@ -18,7 +24,7 @@ export default function ConfirmEmailPage() {
         </CardHeader>
         <CardContent className="text-center space-y-4">
           <p className="text-muted-foreground">
-            Click the link in the email to confirm your account. If you don&apos;t see the email, check your spam folder.
+            Click the link in the email to confirm your account.
           </p>
           <div className="text-sm text-muted-foreground">
             <p>Didn&apos;t receive the email?</p>
