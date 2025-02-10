@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { login, signup } from "@/app/(public)/login/actions"
 import { useState } from "react"
-import { Checkbox } from "./ui/checkbox"
+import { Checkbox } from "../ui/checkbox"
 
 export function LoginForm({
   className,
