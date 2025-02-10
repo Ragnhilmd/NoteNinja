@@ -1,4 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
+import Link from "next/link";
+import { Button } from '@/components/ui/button';
 import { redirect } from 'next/navigation'
 import { checkAuth } from '@/utils/auth'
 
@@ -19,6 +21,18 @@ export default async function PrivatePage() {
         <button type="submit">
           Logout
         </button>
+        <Link href="/ChangeData">
+          <Button variant="outline">
+            edit profile
+          </Button>
+        </Link>
+        {profileData.admin && (
+          <Link href="/classes">
+            <Button variant="outline">
+              Create a new class
+            </Button>
+          </Link>
+        )}
       </form>
     </div>
   )
