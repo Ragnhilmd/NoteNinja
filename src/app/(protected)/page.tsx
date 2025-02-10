@@ -1,13 +1,9 @@
-import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
+import { redirect } from 'next/navigation'
+import { checkAuth } from '@/utils/auth'
 
 export default async function PrivatePage() {
-  const supabase = await createClient()
-
-  const { data, error } = await supabase.auth.getUser()
-  if (error || !data?.user) {
-    redirect('/login')
-  }
+  const { profileData } = await checkAuth()
 
   const handleLogout = async () => {
     'use server'
@@ -18,7 +14,7 @@ export default async function PrivatePage() {
 
   return (
     <div>
-      <p>Hello {data.user.email}</p>
+      <p>Hello {profileData.fname} {profileData.lname}</p>
       <form action={handleLogout}>
         <button type="submit">
           Logout
