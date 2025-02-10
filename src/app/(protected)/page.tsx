@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
+import Link from "next/link";
+import { Button } from '@/components/ui/button';
 
 export default async function PrivatePage() {
   const supabase = await createClient()
@@ -23,6 +25,11 @@ export default async function PrivatePage() {
         <button type="submit">
           Logout
         </button>
+        <Link href="/ChangeData">
+            <Button variant="outline">
+              edit profile
+            </Button>
+          </Link>
       </form>
     </div>
   )
