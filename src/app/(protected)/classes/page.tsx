@@ -1,4 +1,4 @@
-import { CreateClassForm } from "@/components/create-class-form"
+import { CreateClassForm } from "@/components/forms/create-class-form"
 import { checkAuth } from "@/utils/auth"
 import { redirect } from "next/navigation"
 

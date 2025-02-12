@@ -1,24 +1,27 @@
-import { createClient } from '@/utils/supabase/server'
 import Link from "next/link";
 import { Button } from '@/components/ui/button';
-import { redirect } from 'next/navigation'
 import { checkAuth } from '@/utils/auth'
+import Header from '@/components/header';
+import Footer from "@/components/footer";
 
 
 export default async function PrivatePage() {
   const { profileData } = await checkAuth()
 
-  const handleLogout = async () => {
-    'use server'
-    const supabase = await createClient()
-    await supabase.auth.signOut()
-    redirect('/login')
-  }
+
 
   return (
-    <div className="bg-[#0D1117] text-gray-300 min-h-screen flex flex-col items-center">
+    <div className="min-h-screen flex flex-col items-center">
+      <Header />
+      {profileData.admin && (
+            <Link href="/classes">
+              <Button variant="outline">
+                Create a new class
+              </Button>
+            </Link>
+          )}
       <main className="p-8 max-w-5xl w-full">
-        <section className="bg-[#161B22] p-6 rounded-lg border-2 border-[#4f5b62] shadow-lg mb-6">
+        <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
           <h2 className="text-2xl font-semibold">Favoritter</h2>
           <p>Se dine favorittnotater her.</p>
         </section>
@@ -32,11 +35,11 @@ export default async function PrivatePage() {
           ].map((subject, index) => (
             <div
               key={index}
-              className="bg-[#161B22] p-6 rounded-lg border-2 border-[#4f5b62] shadow-lg text-center"
+              className="bg-card p-6 rounded-lg border shadow-lg text-center"
             >
               <h3 className="text-2xl font-semibold">{subject.title}</h3>
               <p className="text-lg my-4">{subject.description}</p>
-              <button className="bg-[#1F6FEB] text-white px-6 py-3 rounded-lg text-lg font-semibold cursor-pointer hover:bg-blue-600">
+              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg text-lg font-semibold cursor-pointer hover:bg-primary/90">
                 Se notater
               </button>
             </div>
@@ -44,31 +47,12 @@ export default async function PrivatePage() {
         </div>
 
         <div className="text-center mt-6">
-          <button className="bg-[#30363D] text-white px-6 py-3 rounded-lg text-lg font-semibold border-2 border-[#4f5b62] shadow-md hover:bg-[#58A6FF] hover:shadow-lg">
+          <button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
             Vis alle fag
           </button>
         </div>
       </main>
-      <div>
-        <p>Hello {profileData.fname} {profileData.lname}</p>
-        <form action={handleLogout}>
-          <button type="submit">
-            Logout
-          </button>
-          <Link href="/ChangeData">
-            <Button variant="outline">
-              edit profile
-            </Button>
-          </Link>
-          {profileData.admin && (
-            <Link href="/classes">
-              <Button variant="outline">
-                Create a new class
-              </Button>
-            </Link>
-          )}
-        </form>
-      </div>
+      <Footer />
     </div>
   )
 }
