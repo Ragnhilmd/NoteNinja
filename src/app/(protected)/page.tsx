@@ -1,71 +1,60 @@
-import { createClient } from '@/utils/supabase/server'
 import Link from "next/link";
 import { Button } from '@/components/ui/button';
-import { redirect } from 'next/navigation'
 import { checkAuth } from '@/utils/auth'
-import Image from 'next/image';
+import Header from '@/components/header';
+import Footer from "@/components/footer";
+
+
 
 export default async function PrivatePage() {
   const { profileData } = await checkAuth();
-  const supabase = createClient();
+  //const supabase = createClient();
 
-  // Hent fag fra Supabase
-  let subjects = [];
-  let error = null;
-  try {
-    const { data, error: fetchError } = await (await supabase).from("subjects").select("*");
-    subjects = data || [];
-    error = fetchError;
-  } catch (err) {
-    error = err;
-  }
+
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white p-8">
-      {/* Logo og overskrift */}
-      <div className="text-center mb-8">
-        <Image src="/logo.png" alt="NoteNinja" width={100} height={100} className="mx-auto" />
-        <h1 className="text-4xl font-bold mt-4">Velkommen til <span className="text-blue-400">NoteNinja</span></h1>
-        <p className="text-gray-400 mt-2">Del og oppdag akademiske ressurser enkelt.</p>
-      </div>
-
-      {/* Brukerinfo */}
-      <div className="bg-gray-800 p-6 rounded-lg text-center text-white">
-        <p className="text-lg">Hei, {profileData.fname} {profileData.lname}!</p>
-        <form action="/api/logout" method="post" className="mt-4">
-          <button type="submit" className="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-md text-white">Logg ut</button>
-        </form>
-        <div className="mt-4 flex justify-center gap-4">
-          <Link href="/ChangeData">
-            <Button variant="outline" className="text-black border-black">Rediger profil</Button>
-          </Link>
-          {profileData.admin && (
+    <div className="min-h-screen flex flex-col items-center">
+      <Header />
+      {profileData.admin && (
             <Link href="/classes">
-              <Button variant="outline" className="text-black border-black">Opprett nytt fag</Button>
+              <Button variant="outline">
+                Create a new class
+              </Button>
             </Link>
           )}
-        </div>
-      </div>
+      <main className="p-8 max-w-5xl w-full">
+        <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
+          <h2 className="text-2xl font-semibold">Favoritter</h2>
+          <p>Se dine favorittnotater her.</p>
+        </section>
 
-      {/* Fagoversikt */}
-      <div className="mt-8">
-        <h2 className="text-2xl font-semibold mb-4">Tilgjengelige fag</h2>
-        {error ? (
-          <p className="text-red-500">Kunne ikke laste inn fag.</p>
-        ) : subjects.length === 0 ? (
-          <p className="text-gray-400">Ingen fag tilgjengelige.</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {subjects.map((subject) => (
-              <div key={subject.id} className="bg-gray-700 p-4 rounded-lg text-black">
-                <h3 className="text-xl font-semibold">{subject.title}</h3>
-                <p className="text-gray-800 text-sm mt-1">{subject.description}</p>
-                <p className="text-gray-600 text-xs mt-2">Notater: {subject.noteCount || 0}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+        <h2 className="text-3xl font-semibold mb-4">Velkommen til NoteNinja</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { title: "Matte 4D", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+            { title: "Fysikk", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+            { title: "ITGK", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+          ].map((subject, index) => (
+            <div
+              key={index}
+              className="bg-card p-6 rounded-lg border shadow-lg text-center"
+            >
+              <h3 className="text-2xl font-semibold">{subject.title}</h3>
+              <p className="text-lg my-4">{subject.description}</p>
+              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg text-lg font-semibold cursor-pointer hover:bg-primary/90">
+                Se notater
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-6">
+          <button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
+            Vis alle fag
+          </button>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }
