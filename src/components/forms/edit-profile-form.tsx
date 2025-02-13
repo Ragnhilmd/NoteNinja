@@ -8,9 +8,16 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import Link from "next/link";
 import { cn } from '@/lib/utils';
+import { redirect } from 'next/navigation';
 
 export default function ProfileUpdateForm() {
   const supabase = createClient();
+  
+  const handleLogout = async () => {
+    const supabase =createClient()
+    await supabase.auth.signOut()
+    redirect('/login')
+  }
   const [formState, setFormState] = useState({
     userName: '',
     firstName: '',
@@ -126,7 +133,17 @@ export default function ProfileUpdateForm() {
                   Back
                 </Button>
               </Link>
+              <div className="grid gap-2">
+                <Button 
+                onClick={handleLogout}
+                variant="outline" 
+                className="w-full"
+                >
+                  Logout
+                </Button>
+            </div>
           </form>
+
         </CardContent>
       </Card>
     </div>
