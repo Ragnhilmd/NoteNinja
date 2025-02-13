@@ -15,11 +15,11 @@ export default function Header() {
     }
     
     return (
-        <header className="bg-background w-full p-4 flex justify-between items-center text-3xl font-bold text-foreground">
+        <header className="bg-header w-full p-4 flex justify-between items-center text-3xl font-bold text-foreground">
             {/* Logo-seksjon */}
             <div className="flex items-center gap-2">
-                <Image src="/logo.png" alt="NoteNinja Logo" width={200} height={200} />
-                <span className="text-2xl">NoteNinja</span>
+                <Image src="/logo.png" alt="NoteNinja Logo" width={150} height={150} />
+                <span className="text-3xl">NoteNinja</span>
 
             </div>
 
