@@ -5,10 +5,8 @@ import Header from '@/components/header';
 import Footer from "@/components/footer";
 
 
-
 export default async function PrivatePage() {
-  const { profileData } = await checkAuth();
-  //const supabase = createClient();
+  const { profileData } = await checkAuth()
 
 
 
