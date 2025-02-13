@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "NoteNinja",
   description: "The best note sharing app around",
   icons: {
-    icon: '/favicon.ico', // Place the favicon.ico file in the public folder
+    icon: '/favicon.ico', 
   },
 };
 

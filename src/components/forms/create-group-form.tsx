@@ -15,17 +15,25 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { createGroup } from "@/app/(protected)/groups/actions"; 
 
-export function CreateGroupForm() {
-  const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
+type SelectedUser = {
+  id: string;
+  uname: string;
+  fname: string;
+  lname: string;
+};
 
-  const addMember = (userId: string) => {
-    if (!selectedMembers.includes(userId)) {
-      setSelectedMembers([...selectedMembers, userId]);
+export function CreateGroupForm() {
+  const [selectedMembers, setSelectedMembers] = useState<SelectedUser[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const addMember = (user: SelectedUser) => {
+    if (!selectedMembers.some(member => member.id === user.id)) {
+      setSelectedMembers([...selectedMembers, user]);
     }
   };
 
   const removeMember = (userId: string) => {
-    setSelectedMembers(selectedMembers.filter(member => member !== userId));
+    setSelectedMembers(selectedMembers.filter(member => member.id !== userId));
   };
 
   return (
@@ -36,8 +44,14 @@ export function CreateGroupForm() {
     </CardHeader>
     <CardContent>
     <form action={async (formData) => {
-      formData.append('members', JSON.stringify(selectedMembers));
-      await createGroup(formData);
+      try {
+        console.log('Submitting form with members:', selectedMembers)
+        formData.append('members', JSON.stringify(selectedMembers.map(member => member.id)));
+        await createGroup(formData);
+      } catch (e) {
+        console.error('Form submission error:', e)
+        setError(e instanceof Error ? e.message : 'Failed to create group')
+      }
     }}>
       <div className="flex flex-col gap-6">
       <div className="grid gap-2">
@@ -57,19 +71,24 @@ export function CreateGroupForm() {
             <div className="flex flex-wrap gap-2 mt-2">
               {selectedMembers.map((member) => (
                 <Button
-                  key={member}
+                  key={member.id}
                   variant="secondary"
                   size="sm"
-                  onClick={() => removeMember(member)}
+                  onClick={() => removeMember(member.id)}
                   type="button"
                 >
-                  {member} ×
+                  {member.fname} {member.lname} ({member.uname}) ×
                 </Button>
               ))}
             </div>
           </div>
         )}
       </div>
+      {error && (
+        <div className="text-red-500 text-sm mt-2">
+          Error: {error}
+        </div>
+      )}
       <div>
         <Button type="submit" variant="outline" className="w-full">
         Create Group
