@@ -13,18 +13,61 @@ export async function createNote(formData: FormData) {
   const data = {
     name: formData.get('header') as string,
     content: formData.get('content') as string,
-    publisher: formData.get('userId') as UUID
+    publisher: formData.get('userId') as UUID,
+  }
+  const connections = {
+    groups: JSON.parse(formData.get('groups') as string),
+    classes: JSON.parse(formData.get('classes') as string),
   }
 
-  const { error } = await supabase
+  const { data: insertedNote, error: insertError } = await supabase
     .from('Notes')
     .insert([data])
+    .select('id')
 
-
-  if (error) {
+  if (insertError) {
     redirect('/error')
+  }
+  if (!insertedNote || insertedNote.length == 0) {
+    console.error('Failed to retrieve inserted note ID.')
+    //redirect('/error')
+  }
+
+  const noteId = insertedNote[0].id
+
+  console.log(noteId)
+
+  const classNoteInsert = connections.classes.map((e: number) => ({
+    class_id: e,
+    note_id: noteId,
+  }))
+
+  const { error: classNoteError } = await supabase
+  .from('ClassNotes')
+  .insert(classNoteInsert)
+
+  if (classNoteError) {
+    console.error(classNoteError)
+    //redirect('/error')
+  }
+
+  const groupNoteInsert = connections.classes.map((e: number) => ({
+    note_id: noteId,
+    group_id: e,
+  }))
+
+  console.log('group: ',groupNoteInsert)
+  console.log('class: ',classNoteInsert)
+
+  const { error: groupNoteError } = await supabase
+  .from('GroupNotes')
+  .insert(groupNoteInsert)
+  
+  if (groupNoteError) {
+    //redirect('/error')
+    console.error(groupNoteError)
   }
 
   revalidatePath('/', 'layout')
-  redirect('/')
+  //redirect('/')
 }
