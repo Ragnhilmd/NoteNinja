@@ -1,31 +1,41 @@
 'use server'
 
-// import { createClient } from '@/utils/supabase/server'
-// import { revalidatePath } from 'next/cache'
-// import { redirect } from 'next/navigation'
+import { createClient } from '@/utils/supabase/server'
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 
 export async function createClass(formData: FormData) {
-  console.log('Creating class:', formData)
-  // const supabase = await createClient()
+  try {
+    const supabase = await createClient()
 
-  // const data = {
-  //   name: formData.get('name') as string,
-  //   description: formData.get('description') as string,
-  //   active: formData.get('active') === 'on',
-  //   icon: formData.get('icon') as string,
-  // }
+    const name = formData.get('name')
+    const code = formData.get('code')
+    const description = formData.get('description')
+    const icon = formData.get('icon')
 
-  // const { error } = await supabase
-  //   .from('classes')
-  //   .insert([data])
+    const data = {
+      name: name as string,
+      class_code: code as string,
+      description: description as string || '',
+      active: formData.get('active') === 'on',
+      icon: icon as string || '',
+    }
 
+    const { error } = await supabase
+      .from('Classes')
+      .insert([data])
 
-  // if (error) {
-  //   redirect('/error')
-  // }
+    if (error) {
+      console.error('Database error:', error)
+      redirect('/error')
+    }
 
-  // revalidatePath('/', 'layout')
-  // redirect('/')
-
+    revalidatePath('/', 'layout')
+    redirect('/classes')
+  
+  } catch (error) {
+    console.error('Create class error:', error)
+    redirect('/error')
+  }
 }
 

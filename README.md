@@ -1,6 +1,5 @@
 # Notatdelingsplattform
 
-
 ## Kjøre prosjektet
 
 Før du begynner må du sette opp Git hooks:
