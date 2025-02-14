@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LucideIconPicker } from "@/components/ui/lucide-icon-picker";
 
-import { createClass } from "@/utils/queries/insert-class";
+import { createSubject } from "@/utils/queries/create-subject";
 
 export function CreateClassForm() {
   const [selectedIcon, setSelectedIcon] = useState<string>("");
@@ -30,7 +30,7 @@ export function CreateClassForm() {
         <CardDescription>Fill in the details to create a new class</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={createClass}>
+        <form action={createSubject}>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="name">Class Name</Label>

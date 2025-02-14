@@ -5,6 +5,7 @@ import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { CreateClassForm } from "@/components/forms/create-class-form";
+import Link from 'next/link';
 
 export default async function ClassesPage() {
   const { profileData } = await checkAuth();
@@ -33,9 +34,9 @@ export default async function ClassesPage() {
               <div key={subject.class_code} className="bg-card p-6 rounded-lg border shadow-lg text-center">
                 <h3 className="text-2xl font-semibold">{subject.name}</h3>
                 <p className="text-lg my-4">{subject.description}</p>
-                <Button className="w-full">
-                  See notes
-                </Button>
+                <Link href={`/classes/${subject.id}`}>
+                  <Button className="w-full">See notes</Button>
+                </Link>
               </div>
             ))
           ) : (
