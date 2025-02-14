@@ -60,6 +60,7 @@ export default async function PrivatePage() {
           {subjects.length > 0 ? (
             subjects.map(
               (subject: {
+                id: number;
                 class_code: string;
                 name: string;
                 icon: keyof typeof Icons;
@@ -71,7 +72,6 @@ export default async function PrivatePage() {
                 >
                   <h3 className="text-2xl font-semibold">{subject.name}</h3>
 
-                  {/* Render ikon basert på tekst-strengen som er lagret i subject.icon */}
                   <div className="mx-auto my-4">
                     {Icons[subject.icon as keyof typeof Icons] ? (
                       React.createElement(

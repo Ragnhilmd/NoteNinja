@@ -10,12 +10,12 @@ import { DialogTitle } from '@radix-ui/react-dialog';
 
 interface PageProps {
   params: {
-    id: string;
+    id: number;
   };
 }
 
 export default async function ClassNotesPage({ params }: PageProps) {
-  const { id } = params;
+  const { id } = await params;
 
   // Validate the id parameter
   if (!id || isNaN(Number(id))) {
@@ -33,7 +33,7 @@ export default async function ClassNotesPage({ params }: PageProps) {
   }
 
   // Only fetch notes if we have a valid class
-  const notes = await getNotesByClass(id);
+  const notes = await getNotesByClass(Number(id));
 
   return (
     <div className="min-h-screen flex flex-col items-center">
@@ -67,7 +67,11 @@ export default async function ClassNotesPage({ params }: PageProps) {
                   </span>
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="outline">View Note</Button>
+                    <Button variant="outline">
+                      <DialogTitle>
+                      View Note
+                      </DialogTitle>
+                      </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-4xl">
                       <NoteView note={note} />
