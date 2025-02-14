@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-import { createGroup } from "@/app/(protected)/groups/actions"; 
+import { createGroup } from "@/utils/queries/create-group"; 
 
 type SelectedUser = {
   id: string;

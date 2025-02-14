@@ -1,9 +1,12 @@
-import Link from "next/link";
 import { Button } from '@/components/ui/button';
-import { checkAuth } from '@/utils/auth';
+import { checkAuth } from '@/utils/queries/auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
-import { getSubjects } from '@/app/(protected)/getSubject/actions';
+import { getSubjects } from '@/utils/queries/get-subject';
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { CreateGroupForm } from "@/components/forms/create-group-form";
+import { CreateClassForm } from "@/components/forms/create-class-form";
+
 
 export default async function PrivatePage() {
   const { profileData } = await checkAuth();
@@ -13,9 +16,24 @@ export default async function PrivatePage() {
     <div className="min-h-screen flex flex-col items-center">
       <Header />
       {profileData.admin && (
-        <Link href="/classes">
-          <Button variant="outline">Create a new class</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">Create a new class</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <CreateClassForm />
+            </DialogContent>
+          </Dialog>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">Create a new group</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <CreateGroupForm />
+            </DialogContent>
+          </Dialog>
+        </div>
       )}
       <main className="p-8 max-w-5xl w-full">
         <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
@@ -41,9 +59,9 @@ export default async function PrivatePage() {
         </div>
 
         <div className="text-center mt-6">
-          <button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
+          <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
             Vis alle fag
-          </button>
+          </Button>
         </div>
       </main>
       <Footer />

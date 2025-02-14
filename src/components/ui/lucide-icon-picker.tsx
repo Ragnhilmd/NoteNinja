@@ -55,7 +55,7 @@ export function LucideIconPicker({ onSelectIcon }: LucideIconPickerProps) {
       )}
 
       {/* Scrollable Icons Grid */}
-      <ScrollArea className="h-[300px] border rounded-md p-4">
+      <ScrollArea className="h-[200px] border rounded-md p-4">
         <div className="grid grid-cols-5 gap-4">
           {filteredIcons.map((iconName) => {
             const IconComponent = Icons[iconName]

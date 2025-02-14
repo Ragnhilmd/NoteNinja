@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LucideIconPicker } from "@/components/ui/lucide-icon-picker";
 
-import { createClass } from "@/app/(protected)/classes/actions";
+import { createClass } from "@/utils/queries/insert-class";
 
 export function CreateClassForm() {
   const [selectedIcon, setSelectedIcon] = useState<string>("");
