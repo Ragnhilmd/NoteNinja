@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { CreateClassForm } from "@/components/forms/create-class-form";
-import { LucideIconPicker } from "@/components/ui/lucide-icon-picker";
 import { Icons } from "@/components/ui/icons";
 import React from "react";
 
