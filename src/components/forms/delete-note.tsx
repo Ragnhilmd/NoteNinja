@@ -12,7 +12,7 @@ const DeleteNote: React.FC<DeleteNoteProps> = ({ noteId, onDelete }) => {
 
     return (
         <button onClick={handleDelete}>
-            Slett notat
+            Delete note
         </button>
     );
 };

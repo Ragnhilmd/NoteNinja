@@ -30,7 +30,7 @@ export default function Header() {
             <input
                 type="text"
                 className="bg-muted text-foreground px-4 py-3 rounded-lg border-2 border-border w-1/3 text-lg"
-                placeholder="Søk etter fag eller spesifikke notater..."
+                placeholder="Search for courses or specific notes..."
             />
 
             {/* Ikoner */}
