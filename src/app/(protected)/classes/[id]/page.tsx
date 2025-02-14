@@ -10,12 +10,12 @@ import { DialogTitle } from '@radix-ui/react-dialog';
 
 interface PageProps {
   params: {
-    id: string;
+    id: number;
   };
 }
 
 export default async function ClassNotesPage({ params }: PageProps) {
-  const { id } = params;
+  const { id } = await params;
 
   // Validate the id parameter
   if (!id || isNaN(Number(id))) {
@@ -25,7 +25,7 @@ export default async function ClassNotesPage({ params }: PageProps) {
 
   // First check if the class exists
   const subjects = await getSubjects();
-  const currentClass = subjects.find(subject => subject.id === Number(id));
+  const currentClass = subjects.find(subject => subject.id === id);
 
   if (!currentClass) {
     console.error('Class not found:', id);
