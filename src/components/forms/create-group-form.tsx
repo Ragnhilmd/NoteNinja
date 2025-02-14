@@ -1,0 +1,102 @@
+"use client";
+
+import { useState } from "react";
+import { UserSearch } from "@/components/search/user-search";
+import { Button } from "@/components/ui/button";
+import { 
+  Card, 
+  CardContent, 
+  CardDescription, 
+  CardHeader, 
+  CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+
+import { createGroup } from "@/utils/queries/create-group"; 
+
+type SelectedUser = {
+  id: string;
+  uname: string;
+  fname: string;
+  lname: string;
+};
+
+export function CreateGroupForm() {
+  const [selectedMembers, setSelectedMembers] = useState<SelectedUser[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const addMember = (user: SelectedUser) => {
+    if (!selectedMembers.some(member => member.id === user.id)) {
+      setSelectedMembers([...selectedMembers, user]);
+    }
+  };
+
+  const removeMember = (userId: string) => {
+    setSelectedMembers(selectedMembers.filter(member => member.id !== userId));
+  };
+
+  return (
+  <Card>
+    <CardHeader>
+    <CardTitle className="text-2xl">Create New Group</CardTitle>
+    <CardDescription>Fill in the details to create a new private group</CardDescription>
+    </CardHeader>
+    <CardContent>
+    <form action={async (formData) => {
+      try {
+        console.log('Submitting form with members:', selectedMembers)
+        formData.append('members', JSON.stringify(selectedMembers.map(member => member.id)));
+        await createGroup(formData);
+      } catch (e) {
+        console.error('Form submission error:', e)
+        setError(e instanceof Error ? e.message : 'Failed to create group')
+      }
+    }}>
+      <div className="flex flex-col gap-6">
+      <div className="grid gap-2">
+        <Label htmlFor="name">Group Name</Label>
+        <Input id="name" name="name" type="text" required />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="description">Description</Label>
+        <Textarea id="description" name="description" required />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="members">Add Members</Label>
+        <UserSearch onSelect={addMember} />
+        {selectedMembers.length > 0 && (
+          <div className="mt-2">
+            <p className="text-sm text-gray-500">Selected members: {selectedMembers.length}</p>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {selectedMembers.map((member) => (
+                <Button
+                  key={member.id}
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => removeMember(member.id)}
+                  type="button"
+                >
+                  {member.fname} {member.lname} ({member.uname}) ×
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      {error && (
+        <div className="text-red-500 text-sm mt-2">
+          Error: {error}
+        </div>
+      )}
+      <div>
+        <Button type="submit" variant="outline" className="w-full">
+        Create Group
+        </Button>
+      </div>
+      </div>
+    </form>
+    </CardContent>
+  </Card>
+  );
+}

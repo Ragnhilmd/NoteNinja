@@ -1,18 +1,49 @@
-import { CreateClassForm } from "@/components/forms/create-class-form"
-import { checkAuth } from "@/utils/auth"
-import { redirect } from "next/navigation"
+import { Button } from '@/components/ui/button';
+import { checkAuth } from '@/utils/queries/auth';
+import Header from '@/components/header';
+import Footer from "@/components/footer";
+import { getSubjects } from '@/utils/queries/get-subject';
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { CreateClassForm } from "@/components/forms/create-class-form";
 
-export default async function Page() {
-  const { profileData } = await checkAuth()
-  if (!profileData.admin) {
-    redirect("/")
-  }
+export default async function ClassesPage() {
+  const { profileData } = await checkAuth();
+  const subjects = await getSubjects();
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <CreateClassForm />
-      </div>
+    <div className="min-h-screen flex flex-col items-center">
+      <Header />
+      {profileData.admin && (
+        <div className="flex gap-2 mt-4">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">Create a new class</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <CreateClassForm />
+            </DialogContent>
+          </Dialog>
+        </div>
+      )}
+      <main className="p-8 max-w-5xl w-full">
+        <h2 className="text-3xl font-semibold mb-4">All Classes</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {subjects.length > 0 ? (
+            subjects.map((subject) => (
+              <div key={subject.class_code} className="bg-card p-6 rounded-lg border shadow-lg text-center">
+                <h3 className="text-2xl font-semibold">{subject.name}</h3>
+                <p className="text-lg my-4">{subject.description}</p>
+                <Button className="w-full">
+                  See notes
+                </Button>
+              </div>
+            ))
+          ) : (
+            <p className="text-center text-gray-500">No classes found.</p>
+          )}
+        </div>
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }
