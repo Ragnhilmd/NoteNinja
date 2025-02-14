@@ -45,11 +45,11 @@ export default async function PrivatePage() {
       )}
       <main className="p-8 max-w-5xl w-full">
         <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
-          <h2 className="text-2xl font-semibold">Favoritter</h2>
-          <p>Se dine favorittnotater her.</p>
+          <h2 className="text-2xl font-semibold">Favorites</h2>
+          <p>See your favorite notes here.</p>
         </section>
 
-        <h2 className="text-3xl font-semibold mb-4">Velkommen til NoteNinja</h2>
+        <h2 className="text-3xl font-semibold mb-4">Welcome to NoteNinja</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {subjects.length > 0 ? (
             subjects.map((subject) => (
@@ -57,19 +57,19 @@ export default async function PrivatePage() {
                 <h3 className="text-2xl font-semibold">{subject.name}</h3>
                 <p className="text-lg my-4">{subject.description}</p>
                 <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg text-lg font-semibold cursor-pointer hover:bg-primary/90">
-                  Se notater
+                  View notes
                 </button>
               </div>
             ))
           ) : (
-            <p className="text-center text-gray-500">Ingen fag funnet.</p>
+            <p className="text-center text-gray-500">No course found.</p>
           )}
         </div>
 
         <div className="text-center mt-6">
           <Link href="/classes">
             <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
-              Vis alle fag
+              Show all courses
             </Button>
           </Link>
         </div>
