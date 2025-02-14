@@ -25,7 +25,7 @@ export default async function ClassNotesPage({ params }: PageProps) {
 
   // First check if the class exists
   const subjects = await getSubjects();
-  const currentClass = subjects.find(subject => subject.id === id);
+  const currentClass = subjects.find(subject => subject.id === Number(id));
 
   if (!currentClass) {
     console.error('Class not found:', id);
@@ -33,7 +33,7 @@ export default async function ClassNotesPage({ params }: PageProps) {
   }
 
   // Only fetch notes if we have a valid class
-  const notes = await getNotesByClass(id);
+  const notes = await getNotesByClass(Number(id));
 
   return (
     <div className="min-h-screen flex flex-col items-center">
@@ -67,7 +67,11 @@ export default async function ClassNotesPage({ params }: PageProps) {
                   </span>
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="outline">View Note</Button>
+                    <Button variant="outline">
+                      <DialogTitle>
+                      View Note
+                      </DialogTitle>
+                      </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-4xl">
                       <NoteView note={note} />

@@ -23,6 +23,16 @@ export function CreateClassForm() {
     setSelectedIcon(iconName);
   };
 
+  const handleSubmit = async (formData: FormData) => {
+    const result = await createSubject(formData);
+    if (result.success) {
+      alert('Class created successfully');
+    } else {
+      alert(result.error);
+    }
+
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -30,7 +40,7 @@ export function CreateClassForm() {
         <CardDescription>Fill in the details to create a new class</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={createSubject}>
+        <form action={handleSubmit}>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="name">Class Name</Label>

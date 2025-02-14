@@ -2,7 +2,6 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
 
 export async function createSubject(formData: FormData) {
   try {
@@ -12,6 +11,10 @@ export async function createSubject(formData: FormData) {
     const code = formData.get('code')
     const description = formData.get('description')
     const icon = formData.get('icon')
+
+    if (!name || !code) {
+      return { success: false, error: 'Missing required fields' }
+    }
 
     const data = {
       name: name as string,
@@ -26,16 +29,18 @@ export async function createSubject(formData: FormData) {
       .insert([data])
 
     if (error) {
-      console.error('Database error:', error)
-      redirect('/error')
+      if (error.code === '23505') { 
+        return { success: false, error: 'Class already exists' }
+      }
+      return { success: false, error: 'Database error' }
     }
 
     revalidatePath('/', 'layout')
-    redirect('/classes')
+    return { success: true }
   
   } catch (error) {
     console.error('Create class error:', error)
-    redirect('/error')
+    return { success: false, error: 'Unexpected error occurred' }
   }
 }
 
