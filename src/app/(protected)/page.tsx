@@ -6,7 +6,7 @@ import { getSubjects } from '@/utils/queries/get-subject';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { CreateClassForm } from "@/components/forms/create-class-form";
-
+import Link from 'next/link';
 
 export default async function PrivatePage() {
   const { profileData } = await checkAuth();
@@ -67,9 +67,11 @@ export default async function PrivatePage() {
         </div>
 
         <div className="text-center mt-6">
-          <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
-            Vis alle fag
-          </Button>
+          <Link href="/classes">
+            <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
+              Vis alle fag
+            </Button>
+          </Link>
         </div>
       </main>
       <Footer />
