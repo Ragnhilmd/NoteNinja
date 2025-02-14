@@ -15,10 +15,12 @@ import { Icons } from "@/components/ui/icons";
 import React from "react";
 
 import Link from "next/link";
+import { getUserGroups } from '@/utils/queries/get-groups';
 
 export default async function PrivatePage() {
   const { profileData } = await checkAuth();
-  const subjects = await getSubjects(); // Hent fagene fra server action
+  const subjects = await getSubjects(3);
+  const groups = await getUserGroups(3);
 
   return (
     <div className="min-h-screen flex flex-col items-center">
@@ -82,21 +84,44 @@ export default async function PrivatePage() {
                   </div>
 
                   <p className="text-lg my-4">{subject.description}</p>
-                  <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg text-lg font-semibold cursor-pointer hover:bg-primary/90">
-                    Se notater
-                  </button>
+                  <Link href={`/classes/${subject.id}`}>
+                    <Button className="w-full">See notes</Button>
+                  </Link>
                 </div>
               )
             )
           ) : (
-            <p className="text-center text-gray-500">No course found.</p>
+            <p className="text-center text-gray-500">No courses found.</p>
+          )}
+        </div>
+
+        <div className="text-center mt-6 mb-12">
+          <Link href="/classes">
+            <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
+              Show all courses
+            </Button>
+          </Link>
+        </div>
+
+        <h2 className="text-3xl font-semibold mb-4">Featured Groups</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {groups.length > 0 ? (
+            groups.map((group) => (
+              <div key={group.id} className="bg-card p-6 rounded-lg border shadow-lg text-center">
+                <h3 className="text-2xl font-semibold">{group.name}</h3>
+                <p className="text-lg my-4">{group.description}</p>
+                  <Button className="w-full">View group</Button>
+              </div>
+            ))
+          ) : (
+            <p className="text-center text-gray-500">No groups found.</p>
           )}
         </div>
 
         <div className="text-center mt-6">
-          <Link href="/classes">
+          <Link href="/groups">
             <Button className="bg-secondary text-secondary-foreground px-6 py-3 rounded-lg text-lg font-semibold border shadow-md hover:bg-secondary/90 hover:shadow-lg">
-              Show all courses
+              Show all groups
             </Button>
           </Link>
         </div>

@@ -4,7 +4,6 @@ import { createClient } from '@/utils/supabase/server';
 import { Group } from '@/utils/supabase/types';
 import { checkAuth } from './auth';
 
-// Define the shape of a single group in the Supabase response
 interface SupabaseGroupResponse {
   group: {
     id: string;
@@ -15,7 +14,7 @@ interface SupabaseGroupResponse {
   };
 }
 
-export async function getUserGroups(): Promise<Group[]> {
+export async function getUserGroups(limit?: number): Promise<Group[]> {
   const supabase = await createClient();
   
   try {
@@ -23,6 +22,7 @@ export async function getUserGroups(): Promise<Group[]> {
     if (!userData?.user) {
       return [];
     }
+    const limitValue = limit ?? 9; 
 
     const { data, error } = await supabase
       .from('Members')
@@ -35,14 +35,14 @@ export async function getUserGroups(): Promise<Group[]> {
           created_by
         )
       `)
-      .eq('profile_id', profileData.id);
+      .eq('profile_id', profileData.id)
+      .limit(limitValue);
 
     if (error) {
       console.error('Error fetching groups:', error);
       throw new Error(error.message);
     }
 
-    // Transform the response to match our Group type
     const groups = (data as unknown as SupabaseGroupResponse[]).map((response) => ({
       id: response.group.id,
       name: response.group.name,
