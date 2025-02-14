@@ -16,7 +16,7 @@ interface SupabaseNoteResponse {
     };
 }
 
-export async function getNotesByClass(class_id: string): Promise<Note[]> {
+export async function getNotesByClass(class_id: number): Promise<Note[]> {
     const supabase = await createClient();
 
     try {
@@ -26,31 +26,33 @@ export async function getNotesByClass(class_id: string): Promise<Note[]> {
         }
 
         const { data, error } = await supabase
-            .from('Notes')
+            .from('ClassNotes')
             .select(`
-                id,
-                name,
-                content,
-                created_at,
-                publisher,
-                profiles!Notes_publisher_fkey (
+                Notes (
                     id,
-                    uname
+                    name,
+                    content,
+                    created_at,
+                    publisher,
+                    profiles!Notes_publisher_fkey (
+                        id,
+                        uname
+                    )
                 )
             `)
-            .eq('id', class_id);  
+            .eq('class_id', class_id);  
 
         if (error) {
             console.error('Error fetching notes:', error);
             throw new Error(error.message);
         }
 
-        const notes = (data as unknown as SupabaseNoteResponse[]).map((response) => ({
-            id: response.id,
-            name: response.name,
-            content: response.content,
-            created_at: new Date(response.created_at),
-            publisher: response.profiles.uname, 
+        const notes = (data as unknown as { Notes: SupabaseNoteResponse }[]).map((response) => ({
+            id: response.Notes.id,
+            name: response.Notes.name,
+            content: response.Notes.content,
+            created_at: new Date(response.Notes.created_at),
+            publisher: response.Notes.profiles.uname, 
         }));
     
         return notes;
