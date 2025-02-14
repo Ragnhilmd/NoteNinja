@@ -3,7 +3,7 @@ import { checkAuth } from '@/utils/queries/auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CreateClassForm } from "@/components/forms/create-class-form";
 import Link from 'next/link';
 
@@ -18,7 +18,9 @@ export default async function ClassesPage() {
         <div className="flex gap-2 mt-4">
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline">Create a new class</Button>
+              <Button variant="outline">
+                <DialogTitle>Create a new class</DialogTitle>
+                </Button>
             </DialogTrigger>
             <DialogContent>
               <CreateClassForm />
@@ -31,7 +33,7 @@ export default async function ClassesPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {subjects.length > 0 ? (
             subjects.map((subject) => (
-              <div key={subject.class_code} className="bg-card p-6 rounded-lg border shadow-lg text-center">
+              <div key={subject.id} className="bg-card p-6 rounded-lg border shadow-lg text-center">
                 <h3 className="text-2xl font-semibold">{subject.name}</h3>
                 <p className="text-lg my-4">{subject.description}</p>
                 <Link href={`/classes/${subject.id}`}>
