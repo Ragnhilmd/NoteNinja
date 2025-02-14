@@ -8,7 +8,7 @@ export async function getSubjects() {
   try {
     const { data, error } = await supabase
       .from('Classes')
-      .select('name, class_code, description');
+      .select('name, class_code, description, icon');
 
     if (error) {
       console.error('Error fetching subjects:', error);
