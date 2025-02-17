@@ -13,43 +13,49 @@ export default function Header() {
         setIsDarkMode(!isDarkMode)
         document.documentElement.classList.toggle('dark')
     }
-    
+
     return (
-        <header className="bg-header w-full p-4 flex justify-between items-center text-3xl font-bold text-foreground">
+        <>
+        <header className="bg-header w-full p-4 flex justify-between items-center text-2xl font-bold text-foreground">
             {/* Logo-seksjon */}
-            
             <Button
                 onClick={() => router.push('/')}
                 variant="ghost"
                 className="flex items-center gap-2 p-0 hover:bg-transparent">
-                <Image src="/logo.png" alt="NoteNinja Logo" width={150} height={150} />
+                <Image
+                    src={isDarkMode ? "/logo.invert.png" : "/logo.png"}
+                    alt="NoteNinja Logo"
+                    width={100}
+                    height={100} />
                 <span className="text-3xl">NoteNinja</span>
             </Button>
 
-            {/* Søkefelt */}
-            <input
-                type="text"
-                className="bg-muted text-foreground px-4 py-3 rounded-lg border-2 border-border w-1/3 text-lg"
-                placeholder="Search for courses or specific notes..."
-            />
+            {/* Søkefelt (Midten) */}
+            <div className="flex justify-center flex-1 px-4">
+                <input
+                    type="text"
+                    className="bg-muted text-foreground px-5 py-2 rounded-lg border-2 border-border w-full max-w-2xl text-xl"
+                    placeholder="Search for courses or specific notes..." />
+            </div>
 
-            {/* Ikoner */}
-            <div className="flex items-center gap-3">
+            {/* Ikoner (Høyre side) */}
+            <div className="flex items-center gap-3 justify-end">
                 <Button
                     onClick={toggleDarkMode}
-                    className="p-2 hover:bg-muted/90 bg-muted text-foreground rounded-full transition-colors"
-                    aria-label="Toggle dark mode"
-                >
-                    {isDarkMode ? <Moon size={24} /> : <Sun size={24} />}
+                    className="p-2 hover:bg-muted/90 bg-muted text-foreground transition-colors"
+                    aria-label="Toggle dark mode">
+                    {isDarkMode ? <Moon size={40} /> : <Sun size={40} />}
                 </Button>
                 <Button
                     onClick={() => router.push('/user')}
-                    className="p-2 hover:bg-muted/90 bg-muted text-foreground rounded-full transition-colors"
-                    aria-label="User profile"
-                >
-                    <User size={24} />
+                    className="p-2 hover:bg-muted/90 bg-muted text-foreground transition-colors"
+                    aria-label="User profile">
+                    <User size={40} />
                 </Button>
             </div>
         </header>
+        <div className='border-b border-border mx-2 mb-4 w-[95%]'></div>
+        </>
+
     )
 }

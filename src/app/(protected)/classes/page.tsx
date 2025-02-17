@@ -3,7 +3,7 @@ import { checkAuth } from '@/utils/queries/auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
-import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { CreateClassForm } from "@/components/forms/create-class-form";
 import { Icons } from "@/components/ui/icons";
 import Link from 'next/link';
@@ -21,8 +21,8 @@ export default async function ClassesPage() {
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <DialogTitle>Create a new class</DialogTitle>
-              </Button>
+                Create a new class
+                </Button>
             </DialogTrigger>
             <DialogContent>
               <CreateClassForm />
