@@ -2,12 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { 
-    Card, 
-    CardContent, 
-    CardDescription, 
-    CardHeader, 
-    CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { LucideIconPicker } from "@/components/ui/lucide-icon-picker";
 
 import { createSubject } from "@/utils/queries/create-subject";
+import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
 
 export function CreateClassForm() {
   const [selectedIcon, setSelectedIcon] = useState<string>("");
@@ -34,12 +29,14 @@ export function CreateClassForm() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl">Create New Class</CardTitle>
-        <CardDescription>Fill in the details to create a new class</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div>
+    <DialogHeader>
+      <DialogTitle>Create class</DialogTitle>
+      <DialogDescription>
+        Create a new class to organize your notes.
+      </DialogDescription>
+    </DialogHeader>
+    <div className="mt-4">
         <form action={handleSubmit}>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
@@ -72,7 +69,7 @@ export function CreateClassForm() {
             </div>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
