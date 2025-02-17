@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { checkAuth } from '@/utils/queries/auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
-import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogTrigger, DialogContent} from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { getUserGroups } from '@/utils/queries/get-groups';
 
@@ -17,9 +17,7 @@ export default async function GroupsPage() {
       <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <DialogTitle>
                   Create a new group
-                </DialogTitle>
                 </Button>
             </DialogTrigger>
             <DialogContent>

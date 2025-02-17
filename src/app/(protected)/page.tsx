@@ -7,7 +7,6 @@ import {
   Dialog,
   DialogTrigger,
   DialogContent,
-  DialogTitle,
 } from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { CreateClassForm } from "@/components/forms/create-class-form";
@@ -30,7 +29,7 @@ export default async function PrivatePage() {
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <DialogTitle>Create a new class</DialogTitle>
+                Create a new class
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -40,7 +39,7 @@ export default async function PrivatePage() {
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <DialogTitle>Create a new group</DialogTitle>
+                Create a new group
               </Button>
             </DialogTrigger>
             <DialogContent>
