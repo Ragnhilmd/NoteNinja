@@ -3,17 +3,12 @@
 import { useState } from "react";
 import { UserSearch } from "@/components/search/user-search";
 import { Button } from "@/components/ui/button";
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardHeader, 
-  CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 import { createGroup } from "@/utils/queries/create-group"; 
+import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
 
 type SelectedUser = {
   id: string;
@@ -37,12 +32,14 @@ export function CreateGroupForm() {
   };
 
   return (
-  <Card>
-    <CardHeader>
-    <CardTitle className="text-2xl">Create New Group</CardTitle>
-    <CardDescription>Fill in the details to create a new private group</CardDescription>
-    </CardHeader>
-    <CardContent>
+    <div>
+    <DialogHeader>
+      <DialogTitle>Create group</DialogTitle>
+      <DialogDescription>
+        Create a new group to collaborate with others.
+      </DialogDescription>
+    </DialogHeader>
+    <div className="mt-4">
     <form action={async (formData) => {
       try {
         console.log('Submitting form with members:', selectedMembers)
@@ -96,7 +93,8 @@ export function CreateGroupForm() {
       </div>
       </div>
     </form>
-    </CardContent>
-  </Card>
+    </div>
+    </div> 
+
   );
 }
