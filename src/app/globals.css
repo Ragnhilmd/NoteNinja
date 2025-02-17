@@ -35,7 +35,6 @@ body {
     --radius: 0.5rem;
   }
   .dark {
-    --header: 210 10% 7.8%;
     --background: 216 27.8% 7.1%;
     --foreground: 216 12.2% 83.9%;
     --card: 215 21.4% 11%;
