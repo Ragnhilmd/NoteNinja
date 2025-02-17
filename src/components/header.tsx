@@ -33,7 +33,7 @@ export default function Header() {
                 <input
                     type="text"
                     className="bg-muted text-foreground px-5 py-4 rounded-lg border-2 border-border w-full max-w-2xl text-xl"
-                    placeholder="Search for courses or specific notes..."
+                    placeholder="Search for courses or specific notes..." 
                 />
             </div>
 
