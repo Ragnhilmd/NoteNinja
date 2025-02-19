@@ -3,10 +3,13 @@ import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getNotesByClass } from '@/utils/queries/get-notes';
 import { getSubjects } from '@/utils/queries/get-subject';
+import { CreateNoteForm } from "@/components/forms/create-note-form"
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { notFound } from 'next/navigation';
 import { NoteView } from '@/components/note-view';
-import { DialogTitle } from '@radix-ui/react-dialog';
+import { DialogClose, DialogTitle } from '@radix-ui/react-dialog';
+
+
 
 interface PageProps {
   params: {
@@ -35,6 +38,7 @@ export default async function ClassNotesPage({ params }: PageProps) {
   // Only fetch notes if we have a valid class
   const notes = await getNotesByClass(Number(id));
 
+
   return (
     <div className="min-h-screen flex flex-col items-center">
       <Header />
@@ -42,17 +46,16 @@ export default async function ClassNotesPage({ params }: PageProps) {
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-semibold">{currentClass.name}</h2>
           <Dialog>
-            <DialogTrigger asChild>
-              <Button>
-                <DialogTitle>
-                    Create Note
-                </DialogTitle>
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-                <p>WIP</p>
-            </DialogContent>
-          </Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="outline">
+                          Create a new Note
+                          </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogTitle></DialogTitle>
+                        <CreateNoteForm classId={Number(id)}/>
+                      </DialogContent>
+                    </Dialog>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

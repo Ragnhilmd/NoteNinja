@@ -17,7 +17,7 @@ export async function createNote(formData: FormData) {
   }
   const connections = {
     groups: JSON.parse(formData.get('groups') as string),
-    classes: JSON.parse(formData.get('classes') as string),
+    classId: formData.get('classId') as string,
   }
 
   const { data: insertedNote, error: insertError } = await supabase
@@ -37,10 +37,10 @@ export async function createNote(formData: FormData) {
 
   console.log(noteId)
 
-  const classNoteInsert = connections.classes.map((e: number) => ({
-    class_id: e,
+  const classNoteInsert = {
+    class_id: connections.classId,
     note_id: noteId,
-  }))
+  }
 
   const { error: classNoteError } = await supabase
   .from('ClassNotes')
@@ -48,10 +48,10 @@ export async function createNote(formData: FormData) {
 
   if (classNoteError) {
     console.error(classNoteError)
-    //redirect('/error')
+    redirect('/error')
   }
 
-  const groupNoteInsert = connections.classes.map((e: number) => ({
+  const groupNoteInsert = connections.groups.map((e: number) => ({
     note_id: noteId,
     group_id: e,
   }))

@@ -34,18 +34,17 @@ type Item = {
   checked: boolean;
 };
 
-export function CreateNoteForm() {
+export function CreateNoteForm({ classId }: { classId: Number}) {
   const [header, setHeader] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false); // Control loading state
   const [userId, setUserId] = useState("");
-
-  const [classes, setClasses] = useState<Item[]>([]);
   const [groups, setGroups] = useState<Item[]>([]);
 
 
 
   const supabase = createClient();
+
 
   // Fetch user data on mount
   useEffect(() => {
@@ -72,27 +71,6 @@ useEffect(() => {
   async function fetchData() {
     try {
       setLoading(true);
-
-      // Fetch Classes
-      const { data: classData, error: classesError } = await supabase
-        .from("Classes")
-        .select("id, class_code");
-      if (classesError) throw new Error("classesError");
-
-       // Populate classes, groups, and their states
-       const classItems = classData?.map((item) => ({
-        id: item.id,
-        label: item.class_code,
-        checked: false,
-      })) || [];
-
-      setClasses(classItems);
-      setClassesStates(classItems.map((item) => item.checked));
-
-
-
-
-
       // Feth Group ID where the user is a member
       const { data: memberData, error: membersError } = await supabase
       .from("Members")
@@ -150,21 +128,12 @@ useEffect(() => {
   }
 }, [userId]);
 
-const [classesStates, setClassesStates] = React.useState(
-  classes.map((item) => item.checked)
-)
 
 // State for view items
 const [groupsStates, setGroupsStates] = React.useState(
   groups.map((item) => item.checked)
 )
 
-
-const handleClassesChange = (index: number, newChecked: Checked) => {
-  setClassesStates((prev) =>
-    prev.map((checked, i) => (i === index ? !!newChecked : checked)) // Coerce to boolean
-  )
-}
 
 const handleGroupsChange = (index: number, newChecked: Checked) => {
   setGroupsStates((prev) =>
@@ -179,7 +148,7 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
         <CardDescription>Fill in the details to create a new note</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={createNote}>
+        <form action={createNote} >
           <div className="w-full flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="name">Note Header</Label>
@@ -204,27 +173,6 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
               />
             </div>
             <div className="flex gap-4">
-      {/* Appearance Dropdown */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="w-full">Classes</Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56">
-          <DropdownMenuLabel>Class Options</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          {classes.map((item, index) => (
-            <DropdownMenuCheckboxItem
-              key={item.id}
-              checked={classesStates[index]}
-              onCheckedChange={(newChecked) =>
-                handleClassesChange(index, newChecked)
-              }
-            >
-              {item.label}
-            </DropdownMenuCheckboxItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
 
       {/* View Dropdown */}
       <DropdownMenu>
@@ -255,8 +203,8 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
     />
     <input
       type="hidden"
-      name="classes"
-      value={JSON.stringify(classes.filter((_, id) => classesStates[id]).map((e) => e.id))}
+      name="classId"
+      value={String(classId)}
     />
     <input
       type="hidden"
