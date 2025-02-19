@@ -12,19 +12,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardHeader, 
-  CardTitle 
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createNote } from "@/app/(protected)/notes/actions"
 import { createClient } from '@/utils/supabase/client';
-import Link from "next/link";
+import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
 
 type Checked = DropdownMenuCheckboxItemProps["checked"]
 
@@ -34,7 +27,7 @@ type Item = {
   checked: boolean;
 };
 
-export function CreateNoteForm({ classId }: { classId: Number}) {
+export function CreateNoteForm({ classId }: { classId: number}) {
   const [header, setHeader] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false); // Control loading state
@@ -126,7 +119,7 @@ useEffect(() => {
   if (userId) {
     fetchData();
   }
-}, [userId]);
+}, [supabase, userId]);
 
 
 // State for view items
@@ -142,12 +135,15 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
 }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl">Create New Note</CardTitle>
-        <CardDescription>Fill in the details to create a new note</CardDescription>
-      </CardHeader>
-      <CardContent>
+
+    <div>
+    <DialogHeader>
+    <DialogTitle>Create New Note</DialogTitle>
+      <DialogDescription>
+    Fill in the details to create a new note
+      </DialogDescription>
+    </DialogHeader>
+    <div className="mt-4">
         <form action={createNote} >
           <div className="w-full flex flex-col gap-6">
             <div className="grid gap-2">
@@ -220,15 +216,11 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
               >
                 {loading ? "Publishing..." : "Publish Note"}
               </Button>
-              <Link href="/">
-            <Button variant="outline" className="w-full">
-              Back
-            </Button>
-          </Link>
             </div>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
+      
   );
 }

@@ -46,16 +46,16 @@ export default async function ClassNotesPage({ params }: PageProps) {
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-semibold">{currentClass.name}</h2>
           <Dialog>
-                      <DialogTrigger asChild>
-                        <Button variant="outline">
-                          Create a new Note
-                          </Button>
-                      </DialogTrigger>
-                      <DialogContent>
-                        <DialogTitle></DialogTitle>
-                        <CreateNoteForm classId={Number(id)}/>
-                      </DialogContent>
-                    </Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">
+                Create a new Note
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogTitle></DialogTitle>
+              <CreateNoteForm classId={Number(id)}/>
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
