@@ -7,7 +7,7 @@ import { CreateNoteForm } from "@/components/forms/create-note-form"
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { notFound } from 'next/navigation';
 import { NoteView } from '@/components/note-view';
-import { DialogClose, DialogTitle } from '@radix-ui/react-dialog';
+import { DialogTitle } from '@radix-ui/react-dialog';
 
 
 
