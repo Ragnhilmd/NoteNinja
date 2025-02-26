@@ -59,7 +59,10 @@ export async function createNote(formData: FormData) {
   console.log('group: ',groupNoteInsert)
   console.log('class: ',classNoteInsert)
 
-  const { error: groupNoteError } = await supabase
+  if(!groupNoteInsert.group_id || groupNoteInsert.group_id == 0){
+    return
+  }else{
+    const { error: groupNoteError } = await supabase
   .from('GroupNotes')
   .insert(groupNoteInsert)
   
@@ -67,6 +70,9 @@ export async function createNote(formData: FormData) {
     //redirect('/error')
     console.error(groupNoteError)
   }
+  }
+
+  
 
   revalidatePath('/', 'layout')
   //redirect('/')

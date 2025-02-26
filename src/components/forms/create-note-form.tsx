@@ -27,7 +27,7 @@ type Item = {
   checked: boolean;
 };
 
-export function CreateNoteForm({ classId }: { classId: number}) {
+export function CreateNoteForm({ classId, refresh }: { classId: Number, refresh: () => void}) {
   const [header, setHeader] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false); // Control loading state
@@ -134,8 +134,28 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
   )
 }
 
-  return (
+async function handleSubmit(event:React.FormEvent) {
+  event.preventDefault();
+  setLoading(true);
 
+  try{
+    const formData = new FormData();
+    formData.append("header", header);
+    formData.append("content", content);
+    formData.append("userId", userId);
+    formData.append("classId", classId.toString()); 
+    formData.append("groups", JSON.stringify(groups));
+
+    await createNote(formData)
+    refresh()
+  } catch (error) {
+    console.error('Error creating note', error)
+  } finally {
+    setLoading(false);
+  }
+}
+
+  return (
     <div>
     <DialogHeader>
     <DialogTitle>Create New Note</DialogTitle>
@@ -144,7 +164,7 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
       </DialogDescription>
     </DialogHeader>
     <div className="mt-4">
-        <form action={createNote} >
+        <form onSubmit={handleSubmit} >
           <div className="w-full flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="name">Note Header</Label>
@@ -221,6 +241,5 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
         </form>
       </div>
     </div>
-      
   );
 }

@@ -1,0 +1,92 @@
+"use client"
+
+import * as React from "react"
+import { Button } from '@/components/ui/button';
+import { getNotesByClass } from '@/utils/queries/get-notes';
+import { deleteNotes } from '@/utils/queries/delete-notes';
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { NoteView } from '@/components/note-view';
+import { DialogClose, DialogTitle } from '@radix-ui/react-dialog';
+import { createClient } from '@/utils/supabase/client';
+
+
+export default function LoadNotesByClass({ classId, refresh }: { classId: number, refresh: () => void}){
+
+    const [notes, setNotes] = React.useState<any[]>([]);
+    const [userId, setUserId] = React.useState("");
+
+    const supabase = createClient();
+
+    React.useEffect(() => {
+        async function fetchNotes() {
+            try{
+                const data = await getNotesByClass(classId);
+                setNotes(data);
+            } catch(error) {
+                console.error("Error fetching notes", error)
+            }
+            
+        }
+        fetchNotes();
+    }, [classId]);
+
+      React.useEffect(() => {
+        async function fetchUserData() {
+          
+          const { data: authData, error: authError } = await supabase.auth.getUser();
+      
+          if (authError || !authData?.user?.id) {
+            console.error("Authentication error:", authError);
+            return;
+          }
+    
+          setUserId(authData.user.id);
+          
+          
+        }
+        fetchUserData()
+    }, [supabase])
+
+    async function handleDelete(noteId:number) {
+        try{
+            await deleteNotes(noteId)
+            setNotes((prevNotes) => prevNotes.filter((note) => note.id !== noteId));
+            refresh()
+        } catch (error) {
+            console.error('Error deleting note (class-load-notes)', error);
+        }
+    }
+
+    return(<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {notes.length > 0 ? (
+          notes.map((note) => (
+            <div key={note.id} className="bg-card p-6 rounded-lg border shadow-lg">
+              <h3 className="text-xl font-semibold mb-2">{note.name}</h3>
+              <p className="text-gray-600 mb-4">{note.content}</p>
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-gray-500">
+                  By {note.publisher}
+                </span>
+                {note.publisherId == userId ? (
+                    <Button variant="destructive" onClick={() => handleDelete(note.id)}>Delete</Button>
+                ) : (<span></span>)}
+                <Dialog>
+                  <DialogTrigger asChild>
+                  <Button variant="outline">
+                    <DialogTitle>
+                    View Note
+                    </DialogTitle>
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-4xl">
+                    <NoteView note={note} />
+                  </DialogContent>
+                </Dialog>
+              </div>
+            </div>
+          ))
+        ) : (
+          <p className="text-center text-gray-500 col-span-2">No notes found for this class.</p>
+        )}
+      </div>)
+}
