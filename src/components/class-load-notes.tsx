@@ -6,13 +6,14 @@ import { getNotesByClass } from '@/utils/queries/get-notes';
 import { deleteNotes } from '@/utils/queries/delete-notes';
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { NoteView } from '@/components/note-view';
-import { DialogClose, DialogTitle } from '@radix-ui/react-dialog';
+import { DialogTitle } from '@radix-ui/react-dialog';
 import { createClient } from '@/utils/supabase/client';
+import { Note } from '@/utils/supabase/types'
 
 
 export default function LoadNotesByClass({ classId, refresh }: { classId: number, refresh: () => void}){
 
-    const [notes, setNotes] = React.useState<any[]>([]);
+    const [notes, setNotes] = React.useState<Note[]>([]);
     const [userId, setUserId] = React.useState("");
 
     const supabase = createClient();
@@ -50,7 +51,7 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
     async function handleDelete(noteId:number) {
         try{
             await deleteNotes(noteId)
-            setNotes((prevNotes) => prevNotes.filter((note) => note.id !== noteId));
+            setNotes((prevNotes) => prevNotes.filter((note) => note.id !== noteId.toString()));
             refresh()
         } catch (error) {
             console.error('Error deleting note (class-load-notes)', error);
@@ -67,8 +68,8 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
                 <span className="text-sm text-gray-500">
                   By {note.publisher}
                 </span>
-                {note.publisherId == userId ? (
-                    <Button variant="destructive" onClick={() => handleDelete(note.id)}>Delete</Button>
+                {note.publisher_id == userId ? (
+                    <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>Delete</Button>
                 ) : (<span></span>)}
                 <Dialog>
                   <DialogTrigger asChild>

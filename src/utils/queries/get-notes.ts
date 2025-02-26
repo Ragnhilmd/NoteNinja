@@ -53,7 +53,7 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
             content: response.Notes.content,
             created_at: new Date(response.Notes.created_at),
             publisher: response.Notes.profiles.uname, 
-            publisherId: response.Notes.profiles.id,
+            publisher_id: response.Notes.profiles.id,
         }));
     
         return notes;

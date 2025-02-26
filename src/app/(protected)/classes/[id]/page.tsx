@@ -3,13 +3,11 @@ import * as React from 'react'
 import { Button } from '@/components/ui/button';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
-import { getNotesByClass } from '@/utils/queries/get-notes';
 import { getSubjects } from '@/utils/queries/get-subject';
 import { CreateNoteForm } from "@/components/forms/create-note-form"
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { notFound } from 'next/navigation';
-import { NoteView } from '@/components/note-view';
-import { DialogClose, DialogTitle } from '@radix-ui/react-dialog';
+import { DialogTitle } from '@radix-ui/react-dialog';
 import LoadNotesByClass from '@/components/class-load-notes';
 
 
@@ -19,10 +17,16 @@ interface PageProps {
   params: Promise<{ id: number }>;
 }
 
+interface ClassData {
+  id: number;
+  name: string;
+  description?: string; 
+}
+
 
 export default function ClassNotesPage({ params }: PageProps) {
   const { id } =  React.use(params);
-  const [currentClass, setCurrentClass] = React.useState<any>(null);
+  const [currentClass, setCurrentClass] = React.useState<ClassData | null>(null);
 
 
   React.useEffect(() => {
@@ -37,7 +41,7 @@ export default function ClassNotesPage({ params }: PageProps) {
 
         // Fetch the subjects and current class
         const subjects = await getSubjects();
-        const classData = subjects.find((subject) => subject.id === Number(id));
+        const classData = subjects.find((subject: { id: number; }) => subject.id === Number(id));
 
         if (!classData) {
           console.error('Class not found:', id);

@@ -27,7 +27,7 @@ type Item = {
   checked: boolean;
 };
 
-export function CreateNoteForm({ classId, refresh }: { classId: Number, refresh: () => void}) {
+export function CreateNoteForm({ classId, refresh }: { classId: number, refresh: () => void}) {
   const [header, setHeader] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false); // Control loading state
@@ -74,7 +74,7 @@ useEffect(() => {
         setGroups([]); 
         setGroupsStates([]);
       }else{      
-        const groupIds = memberData?.map((item) => item.group_id) || []; // Extract group IDs
+        const groupIds = memberData?.map((item: {group_id: number}) => item.group_id) || []; // Extract group IDs
 
         // Fetch Groups where the user is a member
       if(groupIds.length == 0){
@@ -91,7 +91,7 @@ useEffect(() => {
 
       
 
-      const groupItems = groupData?.map((item) => ({
+      const groupItems = groupData?.map((item: {id: number, name: string, checked: boolean}) => ({
         id: item.id,
         label: item.name,
         checked: false,
@@ -101,7 +101,7 @@ useEffect(() => {
       setGroups(groupItems);
 
       // Initialize states for checkboxes
-      setGroupsStates(groupItems.map((item) => item.checked));
+      setGroupsStates(groupItems.map((item: {checked: boolean}) => item.checked));
       }
       }
     if (membersError) throw new Error("membersError");
