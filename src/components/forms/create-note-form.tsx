@@ -27,7 +27,7 @@ type Item = {
   checked: boolean;
 };
 
-export function CreateNoteForm({ classId }: { classId: number}) {
+export function CreateNoteForm({ classId, refresh }: { classId: number, refresh: () => void}) {
   const [header, setHeader] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false); // Control loading state
@@ -74,7 +74,7 @@ useEffect(() => {
         setGroups([]); 
         setGroupsStates([]);
       }else{      
-        const groupIds = memberData?.map((item) => item.group_id) || []; // Extract group IDs
+        const groupIds = memberData?.map((item: {group_id: number}) => item.group_id) || []; // Extract group IDs
 
         // Fetch Groups where the user is a member
       if(groupIds.length == 0){
@@ -91,7 +91,7 @@ useEffect(() => {
 
       
 
-      const groupItems = groupData?.map((item) => ({
+      const groupItems = groupData?.map((item: {id: number, name: string, checked: boolean}) => ({
         id: item.id,
         label: item.name,
         checked: false,
@@ -101,7 +101,7 @@ useEffect(() => {
       setGroups(groupItems);
 
       // Initialize states for checkboxes
-      setGroupsStates(groupItems.map((item) => item.checked));
+      setGroupsStates(groupItems.map((item: {checked: boolean}) => item.checked));
       }
       }
     if (membersError) throw new Error("membersError");
@@ -134,8 +134,28 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
   )
 }
 
-  return (
+async function handleSubmit(event:React.FormEvent) {
+  event.preventDefault();
+  setLoading(true);
 
+  try{
+    const formData = new FormData();
+    formData.append("header", header);
+    formData.append("content", content);
+    formData.append("userId", userId);
+    formData.append("classId", classId.toString()); 
+    formData.append("groups", JSON.stringify(groups));
+
+    await createNote(formData)
+    refresh()
+  } catch (error) {
+    console.error('Error creating note', error)
+  } finally {
+    setLoading(false);
+  }
+}
+
+  return (
     <div>
     <DialogHeader>
     <DialogTitle>Create New Note</DialogTitle>
@@ -144,7 +164,7 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
       </DialogDescription>
     </DialogHeader>
     <div className="mt-4">
-        <form action={createNote} >
+        <form onSubmit={handleSubmit} >
           <div className="w-full flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="name">Note Header</Label>
@@ -221,6 +241,5 @@ const handleGroupsChange = (index: number, newChecked: Checked) => {
         </form>
       </div>
     </div>
-      
   );
 }
