@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Input } from '@/components/ui/input'
 import { createClient } from '@/utils/supabase/client'
+import useAuth from '@/utils/queries/client-auth'
 
 type SearchResult = {
   id: string
@@ -19,10 +20,15 @@ export function ItemSearch({ onSelect }: { onSelect: (item: SearchResult) => voi
   const [showDropdown, setShowDropdown] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-
   const supabase = createClient()
+  const { user, profile } = useAuth()
 
   const searchNotesClassesGroups = async (query: string) => {
+    if (!profile) {
+      console.log('[Search] No profile available')
+      return
+    }
+
     console.log('[Search] Starting search with query:', query)
     setError(null)
 
@@ -43,17 +49,21 @@ export function ItemSearch({ onSelect }: { onSelect: (item: SearchResult) => voi
           .select('id, name, content')
           .or(`name.ilike.%${query}%,content.ilike.%${query}%`)
           .limit(10),
-
         supabase
           .from('Classes')
           .select('id, name, description, class_code')
           .or(`name.ilike.%${query}%,description.ilike.%${query}%,class_code.ilike.%${query}%`)
           .limit(10),
-        
-        supabase
+          supabase
           .from('Groups')
           .select('id, name, description')
           .or(`name.ilike.%${query}%,description.ilike.%${query}%`)
+          .in('id', (await supabase
+            .from('Members')
+            .select('group_id')
+            .eq('profile_id', user?.id))
+            .data?.map(row => row.group_id) || []
+          )
           .limit(10)
       ])
 
@@ -126,6 +136,10 @@ export function ItemSearch({ onSelect }: { onSelect: (item: SearchResult) => voi
       document.removeEventListener('mousedown', handleClickOutside)
     }
   }, [])
+
+  if (!profile) {
+    return null
+  }
 
   return (
     <div className="relative w-full" ref={inputRef}>

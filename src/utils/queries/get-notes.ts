@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { Note } from '@/utils/supabase/types';
-import { checkAuth } from './auth';
+import { checkAuth } from './server-auth';
 
 interface SupabaseNoteResponse {
     id: string;
@@ -13,7 +13,7 @@ interface SupabaseNoteResponse {
     profiles: {
         id: string;
         uname: string;
-    };
+    }[];
 }
 
 export async function getNotesByClass(class_id: number): Promise<Note[]> {
@@ -52,7 +52,8 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
             name: response.Notes.name,
             content: response.Notes.content,
             created_at: new Date(response.Notes.created_at),
-            publisher: response.Notes.profiles.uname, 
+            publisher: response.Notes.profiles[0].uname, 
+            publisher_id: response.Notes.profiles[0].id,
         }));
     
         return notes;
@@ -74,8 +75,12 @@ export async function getNoteById(note_id: string): Promise<Note | null> {
         const { data, error } = await supabase
             .from('Notes')
             .select(`
-                *,
-                profiles:publisher (
+                id,
+                name,
+                content,
+                created_at,
+                publisher,
+                profiles!Notes_publisher_fkey (
                     id,
                     uname
                 )
@@ -88,16 +93,13 @@ export async function getNoteById(note_id: string): Promise<Note | null> {
             throw new Error(error.message);
         }
 
-        if (!data) {
-            return null;
-        }
-
+        //ignorer feilmelding
         const note: Note = {
             id: data.id,
             name: data.name,
             content: data.content,
             created_at: new Date(data.created_at),
-            publisher: data.profiles?.uname || 'Unknown',
+            publisher: data.profiles.uname,
         };
 
         return note;
