@@ -4,14 +4,13 @@ import { Button } from '@/components/ui/button';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
-import { CreateNoteForm } from "@/components/forms/create-note-form"
+import { CreateNoteForm } from "@/components/forms/create-note-form";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { notFound } from 'next/navigation';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import LoadNotesByClass from '@/components/class-load-notes';
 
-
-
+import FavouriteButtonWrapper from "@/components/FavouriteButtonWrapper";
 
 interface PageProps {
   params: Promise<{ id: number }>;

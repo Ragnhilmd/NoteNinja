@@ -9,6 +9,7 @@ import { NoteView } from '@/components/note-view';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { createClient } from '@/utils/supabase/client';
 import { Note } from '@/utils/supabase/types'
+import FavouriteButtonWrapper from "./FavouriteButtonWrapper";
 
 
 export default function LoadNotesByClass({ classId, refresh }: { classId: number, refresh: () => void}){
@@ -61,7 +62,11 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
     return(<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {notes.length > 0 ? (
           notes.map((note) => (
-            <div key={note.id} className="bg-card p-6 rounded-lg border shadow-lg">
+            <div key={note.id} className="bg-card p-6 rounded-lg border shadow-lg relative">
+            {/* Favorittknapp i øvre høyre hjørne */}
+            <div className="absolute top-2 right-2">
+              <FavouriteButtonWrapper noteId={Number(note.id)} />
+            </div>
               <h3 className="text-xl font-semibold mb-2">{note.name}</h3>
               <p className="text-gray-600 mb-4">{note.content}</p>
               <div className="flex justify-between items-center">

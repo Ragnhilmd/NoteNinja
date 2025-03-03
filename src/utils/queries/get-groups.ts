@@ -56,4 +56,4 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
     console.error('Unexpected error fetching groups:', error);
     return [];
   }
-}
+} 
