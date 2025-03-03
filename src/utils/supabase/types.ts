@@ -1,3 +1,4 @@
+
 // Base types for common fields
 type Timestamp = {
     created_at: Date;
@@ -31,6 +32,7 @@ type Timestamp = {
     name: string;
     content: string;
     publisher: string;
+    publisher_id ?: string; 
   }
   
   // Comment related types

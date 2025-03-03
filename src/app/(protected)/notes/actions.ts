@@ -20,6 +20,8 @@ export async function createNote(formData: FormData) {
     classId: formData.get('classId') as string,
   }
 
+  console.log('grupper som er sendt fra form:', connections.groups)
+  
   const { data: insertedNote, error: insertError } = await supabase
     .from('Notes')
     .insert([data])
@@ -56,10 +58,12 @@ export async function createNote(formData: FormData) {
     group_id: e,
   }))
 
-  console.log('group: ',groupNoteInsert)
-  console.log('class: ',classNoteInsert)
 
-  const { error: groupNoteError } = await supabase
+  //if(!groupNoteInsert.group_id || groupNoteInsert.group_id == 0){
+  if(groupNoteInsert.length == 0){
+    return
+  }else{
+    const { error: groupNoteError } = await supabase
   .from('GroupNotes')
   .insert(groupNoteInsert)
   
@@ -67,6 +71,9 @@ export async function createNote(formData: FormData) {
     //redirect('/error')
     console.error(groupNoteError)
   }
+  }
+
+  
 
   revalidatePath('/', 'layout')
   //redirect('/')
