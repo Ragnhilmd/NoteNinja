@@ -47,13 +47,14 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
             throw new Error(error.message);
         }
 
+        //ignorer feilmelding
         const notes = (data as unknown as { Notes: SupabaseNoteResponse }[]).map((response) => ({
             id: response.Notes.id,
             name: response.Notes.name,
             content: response.Notes.content,
             created_at: new Date(response.Notes.created_at),
-            publisher: response.Notes.profiles[0].uname, 
-            publisher_id: response.Notes.profiles[0].id,
+            publisher: response.Notes.profiles.uname, 
+            publisher_id: response.Notes.profiles.id,
         }));
     
         return notes;
