@@ -61,3 +61,49 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
         return [];
     }
 }
+
+export async function getNoteById(note_id: string): Promise<Note | null> {
+    const supabase = await createClient();
+
+    try {
+        const { userData } = await checkAuth();
+        if (!userData?.user) {
+            return null;
+        }
+
+        const { data, error } = await supabase
+            .from('Notes')
+            .select(`
+                *,
+                profiles:publisher (
+                    id,
+                    uname
+                )
+            `)
+            .eq('id', note_id)
+            .single();
+
+        if (error) {
+            console.error('Error fetching note:', error);
+            throw new Error(error.message);
+        }
+
+        if (!data) {
+            return null;
+        }
+
+        const note: Note = {
+            id: data.id,
+            name: data.name,
+            content: data.content,
+            created_at: new Date(data.created_at),
+            publisher: data.profiles?.uname || 'Unknown',
+        };
+
+        return note;
+
+    } catch (error) {
+        console.error('Unexpected error fetching note:', error);
+        return null;
+    }
+}

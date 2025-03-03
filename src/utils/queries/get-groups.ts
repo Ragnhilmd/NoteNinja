@@ -30,7 +30,7 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
         group:Groups (
           id,
           name,
-          desc,
+          description,
           created_at,
           created_by
         )
