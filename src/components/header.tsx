@@ -1,13 +1,28 @@
 'use client'
+
 import { useState } from 'react'
 import { Moon, Sun, User } from 'lucide-react'
 import { Button } from './ui/button'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image';
+import Image from 'next/image'
+import { ItemSearch } from '@/components/search/item-search'
+import { Dialog, DialogContent } from './ui/dialog'
+import { NoteView } from './note-view'
+import { getNoteById } from '@/utils/queries/get-notes'
+import { Note } from '@/utils/supabase/types'
 
 export default function Header() {
     const [isDarkMode, setIsDarkMode] = useState(true)
+    const [noteDialog, setNoteDialog] = useState({ isOpen: false, noteId: '' })
+    const [selectedNote, setSelectedNote] = useState<Note>()
     const router = useRouter()
+
+    const handleNoteSelect = async (noteId: string) => {
+        const note = await getNoteById(noteId)
+        if (!note) return
+        setSelectedNote(note)
+        setNoteDialog({ isOpen: true, noteId })
+    }
 
     const toggleDarkMode = () => {
         setIsDarkMode(!isDarkMode)
@@ -32,10 +47,17 @@ export default function Header() {
 
             {/* Søkefelt (Midten) */}
             <div className="flex justify-center flex-1 px-4">
-                <input
-                    type="text"
-                    className="bg-muted text-foreground px-5 py-2 rounded-lg border-2 border-border w-full max-w-2xl text-xl"
-                    placeholder="Search for courses or specific notes..." />
+               <ItemSearch onSelect={(item) => 
+                {
+                    if(item.type === 'note') {
+                        handleNoteSelect(item.id)
+                    } else if(item.type === 'class') {
+                        router.push(`/classes/${item.id}`)
+                    } else { 
+                        router.push(`/groups/${item.id}`)
+                    }
+                }
+               } />
             </div>
 
             {/* Ikoner (Høyre side) */}
@@ -55,6 +77,11 @@ export default function Header() {
             </div>
         </header>
         <div className='border-b border-border mx-2 mb-4 w-[95%]'></div>
+        <Dialog open={noteDialog.isOpen} onOpenChange={(open) => setNoteDialog({ isOpen: open, noteId: '' })}>
+            <DialogContent key={noteDialog.noteId} className="max-w-3xl">
+                {selectedNote && <NoteView note={selectedNote} />}
+            </DialogContent>
+        </Dialog>
         </>
 
     )
