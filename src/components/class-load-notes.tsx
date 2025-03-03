@@ -9,12 +9,16 @@ import { NoteView } from '@/components/note-view';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { createClient } from '@/utils/supabase/client';
 import { Note } from '@/utils/supabase/types'
+import { EditNoteForm } from "./forms/edit-note-form";
 
 
 export default function LoadNotesByClass({ classId, refresh }: { classId: number, refresh: () => void}){
 
     const [notes, setNotes] = React.useState<Note[]>([]);
     const [userId, setUserId] = React.useState("");
+    const [refreshKey, setRefreshKey] = React.useState(0);
+    
+    const refreshNotes = () => setRefreshKey((prev) => prev + 1);
 
     const supabase = createClient();
 
@@ -29,7 +33,7 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
             
         }
         fetchNotes();
-    }, [classId]);
+    }, [classId, refreshKey]);
 
       React.useEffect(() => {
         async function fetchUserData() {
@@ -58,6 +62,7 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
         }
     }
 
+
     return(<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {notes.length > 0 ? (
           notes.map((note) => (
@@ -69,7 +74,20 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
                   By {note.publisher}
                 </span>
                 {note.publisher_id == userId ? (
-                    <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>Delete</Button>
+                    <div>
+                       <Dialog>
+                                            <DialogTrigger asChild>
+                                              <Button variant="outline">
+                                                Edit
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                              <DialogTitle></DialogTitle>
+                                              <EditNoteForm noteId={Number(note.id)} refresh={refreshNotes} key={refreshKey}/>
+                                            </DialogContent>
+                                          </Dialog>
+                      <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>Delete</Button>
+                    </div>
                 ) : (<span></span>)}
                 <Dialog>
                   <DialogTrigger asChild>
