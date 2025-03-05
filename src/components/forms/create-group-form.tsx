@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 import { createGroup } from "@/utils/queries/create-group"; 
-import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
 
 type SelectedUser = {
   id: string;
@@ -20,6 +20,8 @@ type SelectedUser = {
 export function CreateGroupForm() {
   const [selectedMembers, setSelectedMembers] = useState<SelectedUser[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+
 
   const addMember = (user: SelectedUser) => {
     if (!selectedMembers.some(member => member.id === user.id)) {
@@ -33,6 +35,13 @@ export function CreateGroupForm() {
 
   return (
     <div>
+      <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline">
+                Create a new group
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
     <DialogHeader>
       <DialogTitle>Create group</DialogTitle>
       <DialogDescription>
@@ -45,6 +54,7 @@ export function CreateGroupForm() {
         console.log('Submitting form with members:', selectedMembers)
         formData.append('members', JSON.stringify(selectedMembers.map(member => member.id)));
         await createGroup(formData);
+        setOpen(false)
       } catch (e) {
         console.error('Form submission error:', e)
         setError(e instanceof Error ? e.message : 'Failed to create group')
@@ -94,6 +104,8 @@ export function CreateGroupForm() {
       </div>
     </form>
     </div>
+    </DialogContent>
+          </Dialog>
     </div> 
 
   );
