@@ -1,24 +1,94 @@
+"use client"
 import { Note } from '@/utils/supabase/types';
 import { DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
+import React from 'react'
+import { createClient } from '@/utils/supabase/client';
+import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { EditNoteForm } from "./forms/edit-note-form";
+import { deleteNotes } from '@/utils/queries/delete-notes';
+import { Button } from '@/components/ui/button';
+import { Trash2, Pencil } from 'lucide-react';
+import { ScrollArea } from "@/components/ui/scroll-area";
 
-interface NoteViewProps {
-  note: Note;
+
+
+// interface NoteViewProps {
+//   note: Note;
+// }
+
+
+
+
+
+export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
+  const [userId, setUserId] = React.useState("");
+  const [open, setOpen] = React.useState(true);
+  const supabase = createClient()
+
+
+  React.useEffect(() => {
+    async function fetchUserData() {
+      
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+  
+      if (authError || !authData?.user?.id) {
+        console.error("Authentication error:", authError);
+        return;
+      }
+
+      setUserId(authData.user.id);
+      
+      
+    }
+    fetchUserData()
+}, [supabase])
+
+async function handleDelete(noteId:number) {
+  try{
+      await deleteNotes(noteId)
+      //setNotes((prevNotes) => prevNotes.filter((note) => note.id !== noteId.toString()));
+      refresh()
+      closeDialog()
+  } catch (error) {
+      console.error('Error deleting note (class-load-notes)', error);
+  }
 }
 
-export function NoteView({ note }: NoteViewProps) {
   return (
-    <>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogHeader>
-        <DialogTitle>{note.name}</DialogTitle>
+        <div className='flex items-center gap-8'>
+          <DialogTitle>{note.name}</DialogTitle>
+          { note.publisher_id == userId ? (
+                    <div>
+                       <Dialog>
+                                            <DialogTrigger asChild>
+                                              <Button variant="outline">
+                                                <Pencil />
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                              <DialogTitle></DialogTitle>
+                                              <EditNoteForm noteId={Number(note.id)} refresh={refresh}/>
+                                            </DialogContent>
+                                          </Dialog>
+                      <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>< Trash2 /></Button>
+                    </div>
+                ) : (<span></span>)}
+          </div>
+        
         <DialogDescription>
           Created by {note.publisher}
         </DialogDescription>
+       
       </DialogHeader>
       <div className="mt-4">
         <div className="prose max-w-none">
-          {note.content}
+          <ScrollArea className='h-96'>
+            {note.content}
+            </ScrollArea>
         </div>
-      </div>
-    </>
+      </div> 
+    </Dialog>
   );
 }
