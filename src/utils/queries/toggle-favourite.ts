@@ -1,64 +1,77 @@
-import { createClient } from "@/utils/supabase/server";
+'use server'
 
-export async function fetchFavouriteStatus(noteId: number, userId: string): Promise<boolean> {
+import { createClient } from "@/utils/supabase/server";
+import { checkAuth } from "./auth";
+
+export async function fetchFavouriteStatus(noteId: number): Promise<boolean> {
   const supabase = await createClient();
 
   try {
-    const { data, error } =  await supabase
+    const { userData } = await checkAuth();
+    if (!userData?.user) {
+      return false;
+    }
+
+    const { data, error } = await supabase
       .from("Favourites")
       .select("*")
       .eq("notes_id", noteId)
-      .eq("profile_id", userId)
+      .eq("profile_id", userData.user.id)
       .single();
 
     if (error && error.code !== "PGRST116") {
-      console.error("[Server] Error fetching favourite status:", error);
-      throw error;
+      console.error('Error fetching favourite status:', error);
+      throw new Error(error.message);
     }
 
     return !!data;
   } catch (error) {
-    console.error("[Server] Unexpected error in fetchFavouriteStatus:", error);
+    console.error('Unexpected error fetching favourite status:', error);
     return false;
   }
 }
 
-export async function toggleFavourite(noteId: number, userId: string): Promise<boolean> {
+export async function toggleFavourite(noteId: number): Promise<boolean> {
   const supabase = await createClient();
 
   try {
-    const { data:existing, error: fetchError } = await supabase
+    const { userData } = await checkAuth();
+    if (!userData?.user) {
+      return false;
+    }
+
+    const { data: existing, error: fetchError } = await supabase
       .from("Favourites")
       .select("*")
       .eq("notes_id", noteId)
-      .eq("profile_id", userId)
+      .eq("profile_id", userData.user.id)
       .single();
 
     if (fetchError && fetchError.code !== "PGRST116") {
-      console.error("[Server] Error checking existing favourite:", fetchError);
-      throw fetchError;
+      console.error('Error checking existing favourite:', fetchError);
+      throw new Error(fetchError.message);
     }
 
     if (existing) {
-      const { error: deleteError } =  await supabase
+      const { error: deleteError } = await supabase
         .from("Favourites")
         .delete()
         .eq("notes_id", noteId)
-        .eq("profile_id", userId);
+        .eq("profile_id", userData.user.id);
 
-      if (deleteError) throw deleteError;
+      if (deleteError) throw new Error(deleteError.message);
       return false;
     } else {
       const { error: insertError } = await supabase
         .from("Favourites")
-        .insert({ notes_id: noteId, profile_id: userId });
+        .insert({ notes_id: noteId, profile_id: userData.user.id });
 
-      if (insertError) throw insertError;
+      if (insertError) throw new Error(insertError.message);
       return true;
     }
   } catch (error) {
-    console.error("[Server] Error in toggleFavourite:", error);
-    throw error;
+    console.error('Unexpected error toggling favourite:', error);
+    return false;
   }
 }
 
