@@ -37,7 +37,9 @@ export default function LoadNotesByClass({ classId, refresh }: { classId: number
           notes.map((note) => (
             <div key={note.id} className="bg-card p-6 rounded-lg border shadow-lg">
               <h3 className="text-xl font-semibold mb-2">{note.name}</h3>
-              <p className="text-gray-600 mb-4">{note.content}</p>
+              <p className="text-gray-600 mb-4 truncate">
+                {note.content.length > 100 ? note.content.slice(0, 100) + '...' : note.content}
+                </p>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-500">
                   By {note.publisher}
