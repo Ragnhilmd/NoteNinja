@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { Note } from '@/utils/supabase/types';
-import { checkAuth } from './auth';
+import { checkAuth } from './server-auth';
 
 interface SupabaseNoteResponse {
     id: string;
@@ -13,7 +13,7 @@ interface SupabaseNoteResponse {
     profiles: {
         id: string;
         uname: string;
-    };
+    }[];
 }
 
 export async function getNotesByClass(class_id: number): Promise<Note[]> {
@@ -47,6 +47,7 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
             throw new Error(error.message);
         }
 
+        //ignorer feilmelding
         const notes = (data as unknown as { Notes: SupabaseNoteResponse }[]).map((response) => ({
             id: response.Notes.id,
             name: response.Notes.name,
@@ -60,5 +61,52 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
     } catch (error) {
         console.error('Unexpected error fetching notes:', error);
         return [];
+    }
+}
+
+export async function getNoteById(note_id: string): Promise<Note | null> {
+    const supabase = await createClient();
+
+    try {
+        const { userData } = await checkAuth();
+        if (!userData?.user) {
+            return null;
+        }
+
+        const { data, error } = await supabase
+            .from('Notes')
+            .select(`
+                id,
+                name,
+                content,
+                created_at,
+                publisher,
+                profiles!Notes_publisher_fkey (
+                    id,
+                    uname
+                )
+            `)
+            .eq('id', note_id)
+            .single();
+
+        if (error) {
+            console.error('Error fetching note:', error);
+            throw new Error(error.message);
+        }
+
+        //ignorer feilmelding
+        const note: Note = {
+            id: data.id,
+            name: data.name,
+            content: data.content,
+            created_at: new Date(data.created_at),
+            publisher: data.profiles.uname,
+        };
+
+        return note;
+
+    } catch (error) {
+        console.error('Unexpected error fetching note:', error);
+        return null;
     }
 }
