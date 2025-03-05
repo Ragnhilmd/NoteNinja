@@ -57,3 +57,43 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
     return [];
   }
 }
+
+export async function getGroupById(groupId: number): Promise<Group | null> {
+  const supabase = await createClient();
+
+  try {
+    const { data, error } = await supabase
+      .from('Groups')
+      .select(`
+        id,
+        name,
+        description,
+        created_at,
+        created_by
+      `)
+      .eq('id', groupId)
+      .single();
+
+    if (error) {
+      console.error('Error fetching group:', error);
+      throw new Error(error.message);
+    }
+
+    if (!data) {
+      return null;
+    }
+
+    const group: Group = {
+      id: data.id,
+      name: data.name,
+      description: data.description,
+      created_at: new Date(data.created_at),
+      created_by: data.created_by,
+    };
+
+    return group;
+  } catch (error) {
+    console.error('Unexpected error fetching group:', error);
+    return null;
+  }
+}
