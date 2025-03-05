@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "dbaeumer.vscode-eslint",
+        "ms-vscode.vscode-typescript-next",
+        "orta.vscode-jest",
+        "bruceyuhb.hsl-preview",
+        "foxundermoon.next-js"
+    ]
+}

@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { Group } from '@/utils/supabase/types';
-import { checkAuth } from './auth';
+import { checkAuth } from './server-auth';
 
 interface SupabaseGroupResponse {
   group: {
@@ -30,7 +30,7 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
         group:Groups (
           id,
           name,
-          desc,
+          description,
           created_at,
           created_by
         )
