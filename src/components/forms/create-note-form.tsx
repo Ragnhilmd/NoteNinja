@@ -15,9 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createNote } from "@/app/(protected)/notes/actions"
 import { createClient } from '@/utils/supabase/client';
 import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
+import { createNote } from "@/utils/queries/create-note";
 
 type Checked = DropdownMenuCheckboxItemProps["checked"]
 
