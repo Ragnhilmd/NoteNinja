@@ -7,12 +7,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LucideIconPicker } from "@/components/ui/lucide-icon-picker";
-
 import { createSubject } from "@/utils/queries/create-subject";
-import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
+import { DialogDescription, DialogHeader, DialogTitle, Dialog, DialogTrigger, DialogContent } from "../ui/dialog";
+
 
 export function CreateClassForm() {
   const [selectedIcon, setSelectedIcon] = useState<string>("");
+  const [open, setOpen] = useState(false);
 
   const handleIconSelect = (iconName: string) => {
     setSelectedIcon(iconName);
@@ -22,6 +23,7 @@ export function CreateClassForm() {
     const result = await createSubject(formData);
     if (result.success) {
       alert('Class created successfully');
+      setOpen(false)
     } else {
       alert(result.error);
     }
@@ -30,12 +32,20 @@ export function CreateClassForm() {
 
   return (
     <div>
+      <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline">
+                Create a new class
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
     <DialogHeader>
       <DialogTitle>Create class</DialogTitle>
       <DialogDescription>
         Create a new class to organize your notes.
       </DialogDescription>
     </DialogHeader>
+    
     <div className="mt-4">
         <form action={handleSubmit}>
           <div className="flex flex-col gap-6">
@@ -70,6 +80,9 @@ export function CreateClassForm() {
           </div>
         </form>
       </div>
+
+      </DialogContent>
+          </Dialog>
     </div>
   );
 }

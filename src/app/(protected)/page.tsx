@@ -3,11 +3,7 @@ import { checkAuth } from "@/utils/queries/server-auth";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { getSubjects } from "@/utils/queries/get-subject";
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-} from "@/components/ui/dialog";
+
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { CreateClassForm } from "@/components/forms/create-class-form";
 import { Icons } from "@/components/ui/icons";
@@ -26,26 +22,12 @@ export default async function PrivatePage() {
       <Header />
       {profileData.admin && (
         <div className="flex gap-2">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline">
-                Create a new class
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
+          
               <CreateClassForm />
-            </DialogContent>
-          </Dialog>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline">
-                Create a new group
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
+            
+          
               <CreateGroupForm />
-            </DialogContent>
-          </Dialog>
+            
         </div>
       )}
       <main className="p-8 max-w-5xl w-full">
