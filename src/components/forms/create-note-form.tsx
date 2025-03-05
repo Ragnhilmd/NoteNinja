@@ -91,7 +91,7 @@ useEffect(() => {
 
       
 
-      const groupItems = groupData?.map((item: {id: number, name: string, checked: boolean}) => ({
+      const groupItems = groupData?.map((item: {id: number, name: string, }) => ({
         id: item.id,
         label: item.name,
         checked: false,
@@ -144,7 +144,8 @@ async function handleSubmit(event:React.FormEvent) {
     formData.append("content", content);
     formData.append("userId", userId);
     formData.append("classId", classId.toString()); 
-    formData.append("groups", JSON.stringify(groups));
+    //formData.append("groups", JSON.stringify(groups));
+    formData.append("groups", JSON.stringify(groups.filter((_, id) => groupsStates[id]).map((e) => e.id)))
 
     await createNote(formData)
     refresh()
