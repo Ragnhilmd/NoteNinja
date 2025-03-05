@@ -1,22 +1,21 @@
 'use server'
 
 import { createClient } from "@/utils/supabase/server";
-import { checkAuth } from "./auth";
+import { checkAuth } from "./server-auth";
 
 export async function fetchFavouriteStatus(noteId: number): Promise<boolean> {
   const supabase = await createClient();
 
   try {
-    const { userData } = await checkAuth();
-    if (!userData?.user) {
+    const { profileData } = await checkAuth();
+    if (!profileData?.id) {
       return false;
     }
-
     const { data, error } = await supabase
-      .from("Favourites")
+      .from("Favorites")
       .select("*")
-      .eq("notes_id", noteId)
-      .eq("profile_id", userData.user.id)
+      .eq("note_id", noteId)
+      .eq("profile_id", profileData.id)
       .single();
 
     if (error && error.code !== "PGRST116") {
@@ -35,16 +34,18 @@ export async function toggleFavourite(noteId: number): Promise<boolean> {
   const supabase = await createClient();
 
   try {
-    const { userData } = await checkAuth();
-    if (!userData?.user) {
+    const { profileData } = await checkAuth();
+    if (!profileData?.id) {
       return false;
     }
+    console.log(noteId, profileData.id)
+
 
     const { data: existing, error: fetchError } = await supabase
-      .from("Favourites")
+      .from("Favorites")
       .select("*")
-      .eq("notes_id", noteId)
-      .eq("profile_id", userData.user.id)
+      .eq("note_id", noteId)
+      .eq("profile_id", profileData.id)
       .single();
 
     if (fetchError && fetchError.code !== "PGRST116") {
@@ -54,17 +55,17 @@ export async function toggleFavourite(noteId: number): Promise<boolean> {
 
     if (existing) {
       const { error: deleteError } = await supabase
-        .from("Favourites")
+        .from("Favorites")
         .delete()
-        .eq("notes_id", noteId)
-        .eq("profile_id", userData.user.id);
+        .eq("note_id", noteId)
+        .eq("profile_id", profileData.id);
 
       if (deleteError) throw new Error(deleteError.message);
       return false;
     } else {
       const { error: insertError } = await supabase
-        .from("Favourites")
-        .insert({ notes_id: noteId, profile_id: userData.user.id });
+        .from("Favorites")
+        .insert({ note_id: noteId, profile_id: profileData.id });
 
       if (insertError) throw new Error(insertError.message);
       return true;

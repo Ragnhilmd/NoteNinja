@@ -9,20 +9,18 @@ import { toggleFavourite, fetchFavouriteStatus } from "@/utils/queries/toggle-fa
 
 interface FavouriteButtonProps {
   noteId: number;
-  userId: string;
 }
 
-const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId, userId }) => {
+const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId }) => {
   const StarComponent = Icons["Star"];
   const [isFavourite, setIsFavourite] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!userId) return; // Hvis userId ikke finnes, ikke hent favorittstatus
 
     async function fetchStatus() {
       try {
-        const status = await fetchFavouriteStatus(noteId, userId);
+        const status = await fetchFavouriteStatus(noteId);
         setIsFavourite(status);
       } catch (error) {
         console.error("Error fetching favourite status:", error);
@@ -31,13 +29,12 @@ const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId, userId }) => 
       }
     }
     fetchStatus();
-  }, [noteId, userId]);
+  }, [noteId]);
 
   async function handleToggleFavourite() {
-    if (!userId) return;
 
     try {
-      const newStatus = await toggleFavourite(noteId, userId);
+      const newStatus = await toggleFavourite(noteId);
       setIsFavourite(newStatus);
     } catch (error) {
       console.error("Error toggling favourite:", error);

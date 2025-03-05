@@ -1,22 +1,19 @@
 import { Button } from '@/components/ui/button';
-import { checkAuth } from '@/utils/queries/server-auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { Dialog, DialogTrigger, DialogContent} from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { getUserGroups } from '@/utils/queries/get-groups';
-import FavouriteButtonWrapper from '@/components/FavouriteButtonWrapper';
+
 
 export default async function GroupsPage() {
-  await checkAuth();
   const groups = await getUserGroups();
+
 
   return (
     <div className="min-h-screen flex flex-col items-center">
       <Header />
       
-      {/* Test-favorittknapp for en note */}
-      <FavouriteButtonWrapper noteId={0} />
 
       <div className="flex gap-2 mt-4">
         <Dialog>

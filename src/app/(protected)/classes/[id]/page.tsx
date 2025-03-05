@@ -10,7 +10,6 @@ import { notFound } from 'next/navigation';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import LoadNotesByClass from '@/components/class-load-notes';
 
-import FavouriteButtonWrapper from "@/components/FavouriteButtonWrapper";
 
 interface PageProps {
   params: Promise<{ id: number }>;
@@ -70,16 +69,16 @@ export default function ClassNotesPage({ params }: PageProps) {
           <h2 className="text-3xl font-semibold">{currentClass ? currentClass.name : 'Loading...'}
           </h2>
           <Dialog>
-                      <DialogTrigger asChild>
-                        <Button variant="outline">
-                          Create a new Note
-                          </Button>
-                      </DialogTrigger>
-                      <DialogContent>
-                        <DialogTitle></DialogTitle>
-                        <CreateNoteForm classId={Number(id)} refresh={refreshNotes}/>
-                      </DialogContent>
-                    </Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">
+                Create a new Note
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogTitle></DialogTitle>
+              <CreateNoteForm classId={Number(id)} refresh={refreshNotes}/>
+            </DialogContent>
+          </Dialog>
         </div>
         <div>
           <LoadNotesByClass classId={Number(id)} refresh={refreshNotes} key={refreshKey}></LoadNotesByClass>

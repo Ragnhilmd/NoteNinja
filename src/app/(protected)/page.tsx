@@ -78,7 +78,7 @@ export default async function PrivatePage() {
                         { className: "w-12 h-12 mx-auto text-primary" }
                       )
                     ) : (
-                      <span>Ikon ikke funnet</span>
+                      <span>Icon not found</span>
                     )}
                   </div>
 
