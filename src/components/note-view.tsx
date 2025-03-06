@@ -7,7 +7,7 @@ import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { EditNoteForm } from "./forms/edit-note-form";
 import { deleteNotes } from '@/utils/queries/delete-notes';
 import { Button } from '@/components/ui/button';
-import { Trash2, Pencil } from 'lucide-react';
+import { Trash2, Pencil, Share } from 'lucide-react';
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
@@ -42,6 +42,17 @@ async function handleDelete(noteId:number) {
       console.error('Error deleting note (class-load-notes)', error);
   }
 }
+function handleShare(slug:string): void {
+  const url = process.env.NEXT_PUBLIC_SITE_URL + "/notes/" + slug;
+  navigator.clipboard.writeText(url)
+    .then(() => {
+      alert("Link copied to clipboard!");
+    })
+    .catch((err) => {
+      console.error('Failed to copy link:', err);
+      alert("Failed to copy link to clipboard");
+    });
+}
 
   return (
     <>
@@ -52,7 +63,9 @@ async function handleDelete(noteId:number) {
               <div>
                   <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
                     <DialogTrigger asChild>
-                      <Button variant="outline">
+                      <Button 
+                      variant="ghost"
+                      >
                         <Pencil />
                       </Button>
                     </DialogTrigger>
@@ -64,7 +77,16 @@ async function handleDelete(noteId:number) {
                       }}/>
                     </DialogContent>
                   </Dialog>
-                <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>< Trash2 /></Button>
+                <Button 
+                variant="ghost" 
+                onClick={() => handleShare(note.slug)}>
+                  <Share />
+                </Button>
+                <Button 
+                variant="ghost" 
+                onClick={() => handleDelete(parseInt(note.id))}>
+                  < Trash2 />
+                </Button>
               </div>
             ) : (<span></span>)}
           </div>
