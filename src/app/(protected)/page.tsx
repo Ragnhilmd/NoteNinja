@@ -22,12 +22,8 @@ export default async function PrivatePage() {
       <Header />
       {profileData.admin && (
         <div className="flex gap-2">
-          
-              <CreateClassForm />
-            
-          
+              <CreateClassForm />          
               <CreateGroupForm />
-            
         </div>
       )}
       <main className="p-8 max-w-5xl w-full">
