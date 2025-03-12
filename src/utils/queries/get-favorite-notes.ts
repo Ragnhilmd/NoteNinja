@@ -4,6 +4,22 @@ import { createClient } from "@/utils/supabase/server";
 import { Note } from "@/utils/supabase/types";
 import { checkAuth } from "./server-auth";
 
+interface FavoriteNote {
+  note_id: number;
+  notes: {
+    id: number;
+    name: string;
+    content: string;
+    slug: string;
+    created_at: string;
+    publisher: string;
+    profiles: {
+      id: string;
+      uname: string;
+    } | null;
+  };
+}
+
 export async function getFavoriteNotes(): Promise<Note[]> {
   const supabase = await createClient();
 
@@ -22,6 +38,7 @@ export async function getFavoriteNotes(): Promise<Note[]> {
           id,
           name,
           content,
+          slug,
           created_at,
           publisher,
           profiles!Notes_publisher_fkey (
@@ -30,7 +47,7 @@ export async function getFavoriteNotes(): Promise<Note[]> {
           )
         )
       `)
-      .eq("profile_id", profileData.id);
+      .eq("profile_id", profileData.id) as { data: FavoriteNote[] | null, error: Error | null };
 
     if (error) {
       console.error("Error fetching favorite notes:", error);
@@ -42,14 +59,14 @@ export async function getFavoriteNotes(): Promise<Note[]> {
     }
 
     return data
-      .filter(fav => fav.notes) // Ensure notes exist
-      .map(fav.notes => ({
-        id: notes.id,
+      .filter((fav): fav is FavoriteNote => fav.notes !== null)
+      .map(fav => ({
+        id: fav.notes.id.toString(),
         name: fav.notes.name,
+        slug: fav.notes.slug,
         content: fav.notes.content,
         created_at: new Date(fav.notes.created_at),
         publisher: fav.notes.profiles?.uname || "Unknown",
-        publisher_id: fav.notes.profiles?.id || null,
       }));
   } catch (error) {
     console.error("Unexpected error fetching favorite notes:", error);

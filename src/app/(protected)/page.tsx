@@ -11,8 +11,7 @@ import React from "react";
 
 import Link from "next/link";
 import { getUserGroups } from '@/utils/queries/get-groups';
-import { getFavoriteNotes } from "@/utils/queries/get-favorite-notes";
-
+import LoadNotesByFavourites from "@/components/favourites-load-notes";
 export default async function PrivatePage() {
   const { profileData } = await checkAuth();
   const subjects = await getSubjects(3);
@@ -31,25 +30,7 @@ export default async function PrivatePage() {
         {/* Favorites Section */}
         <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
           <h2 className="text-2xl font-semibold">Favorites</h2>
-          <p>See your favorite notes here.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            {getFavoriteNotes.length > 0 ? (
-              getFavoriteNotes.map((note) => (
-                <div key={note.id} className="bg-background p-4 rounded-lg border shadow-md">
-                  <h3 className="text-xl font-semibold">{note.name}</h3>
-                  <p className="text-sm text-gray-600">By {note.publisher || "Unknown"}</p>
-                  <p className="mt-2 text-gray-800">
-                    {note.content.length > 100 ? note.content.slice(0, 100) + "..." : note.content}
-                  </p>
-                  <Link href={`/notes/${note.id}`}>
-                    <Button className="mt-2 w-full">View Note</Button>
-                  </Link>
-                </div>
-              ))
-            ) : (
-              <p className="text-gray-500">No favorite notes yet.</p>
-            )}
-          </div>
+          <LoadNotesByFavourites />
         </section>
 
         <h2 className="text-3xl font-semibold mb-4">Welcome to NoteNinja</h2>
