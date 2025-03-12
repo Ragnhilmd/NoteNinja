@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
-import { Dialog, DialogTrigger, DialogContent} from "@/components/ui/dialog";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { getUserGroups } from '@/utils/queries/get-groups';
 
@@ -16,16 +15,9 @@ export default async function GroupsPage() {
       
 
       <div className="flex gap-2 mt-4">
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="outline">
-                Create a new group
-              </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <CreateGroupForm />
-          </DialogContent>
-        </Dialog>
+     
+              <CreateGroupForm />
+            
       </div>
 
       <main className="p-8 max-w-5xl w-full">

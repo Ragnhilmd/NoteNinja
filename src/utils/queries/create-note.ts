@@ -1,9 +1,13 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
-import { UUID } from 'crypto'
+import { UUID, randomBytes  } from 'crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+
+function generateRandomSlug(length = 10) {
+  return randomBytes(length).toString('hex');
+}
 
 export async function createNote(formData: FormData) {
     console.log('Creating note:', formData)
@@ -14,6 +18,7 @@ export async function createNote(formData: FormData) {
     name: formData.get('header') as string,
     content: formData.get('content') as string,
     publisher: formData.get('userId') as UUID,
+    slug: generateRandomSlug(),
   }
   const connections = {
     groups: JSON.parse(formData.get('groups') as string),

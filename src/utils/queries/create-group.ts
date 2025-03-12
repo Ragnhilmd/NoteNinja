@@ -20,13 +20,13 @@ export async function createGroup(formData: FormData) {
     console.log('Authenticated user:', user.id)
 
     const name = formData.get('name') as string
-    const desc = formData.get('description') as string
+    const description = formData.get('description') as string
     const members = JSON.parse(formData.get('members') as string) as string[]
-    console.log('Form data:', { name, desc, memberCount: members.length })
+    console.log('Form data:', { name, description, memberCount: members.length })
 
     const { data: group, error: groupError } = await supabase
       .from('Groups')
-      .insert({ name, desc, created_by: user.id })
+      .insert({ name, description, created_by: user.id })
       .select()
       .single()
 

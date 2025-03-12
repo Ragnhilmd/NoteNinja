@@ -15,9 +15,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createNote } from "@/app/(protected)/notes/actions"
 import { createClient } from '@/utils/supabase/client';
-import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
+import { DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogContent, Dialog } from "../ui/dialog";
+import { createNote } from "@/utils/queries/create-note";
 
 type Checked = DropdownMenuCheckboxItemProps["checked"]
 
@@ -33,6 +33,7 @@ export function CreateNoteForm({ classId, refresh }: { classId: number, refresh:
   const [loading, setLoading] = useState(false); // Control loading state
   const [userId, setUserId] = useState("");
   const [groups, setGroups] = useState<Item[]>([]);
+  const [open, setOpen] = useState(false);
 
 
 
@@ -148,9 +149,19 @@ async function handleSubmit(event:React.FormEvent) {
     formData.append("groups", JSON.stringify(groups.filter((_, id) => groupsStates[id]).map((e) => e.id)))
 
     await createNote(formData)
+    setOpen((prev) => {
+      console.log("Previous state:", prev); // Debugging
+      return false;
+    });
+
+    setHeader("");
+    setContent("");
+    setGroupsStates(groups.map(() => false)); 
+    
     refresh()
   } catch (error) {
     console.error('Error creating note', error)
+
   } finally {
     setLoading(false);
   }
@@ -158,6 +169,13 @@ async function handleSubmit(event:React.FormEvent) {
 
   return (
     <div>
+      <Dialog open={open} onOpenChange={setOpen}>
+                      <DialogTrigger asChild>
+                        <Button variant="outline">
+                          Create a new Note
+                          </Button>
+                      </DialogTrigger>
+                      <DialogContent>
     <DialogHeader>
     <DialogTitle>Create New Note</DialogTitle>
       <DialogDescription>
@@ -240,7 +258,10 @@ async function handleSubmit(event:React.FormEvent) {
             </div>
           </div>
         </form>
+        
       </div>
+      </DialogContent>
+                    </Dialog>
     </div>
   );
 }

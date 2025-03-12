@@ -34,7 +34,8 @@ const Footer = () => {
                     <div>
                         <h4 className="text-lg font-semibold mb-4">Contact</h4>
                         <p className="text-sm">
-                            Email: support@noteninja.com<br />
+                            Email: pakalonn@stud.ntnu.no
+                            <br />
                             Location: Trondheim, Norway
                         </p>
                     </div>

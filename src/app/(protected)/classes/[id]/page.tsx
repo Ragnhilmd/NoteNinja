@@ -1,15 +1,11 @@
 "use client"
 import * as React from 'react'
-import { Button } from '@/components/ui/button';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
-import { CreateNoteForm } from "@/components/forms/create-note-form";
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { CreateNoteForm } from "@/components/forms/create-note-form"
 import { notFound } from 'next/navigation';
-import { DialogTitle } from '@radix-ui/react-dialog';
 import LoadNotesByClass from '@/components/class-load-notes';
-
 
 interface PageProps {
   params: Promise<{ id: number }>;
@@ -68,17 +64,7 @@ export default function ClassNotesPage({ params }: PageProps) {
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-semibold">{currentClass ? currentClass.name : 'Loading...'}
           </h2>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline">
-                Create a new Note
-                </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogTitle></DialogTitle>
-              <CreateNoteForm classId={Number(id)} refresh={refreshNotes}/>
-            </DialogContent>
-          </Dialog>
+            <CreateNoteForm classId={Number(id)} refresh={refreshNotes}/>       
         </div>
         <div>
           <LoadNotesByClass classId={Number(id)} refresh={refreshNotes} key={refreshKey}></LoadNotesByClass>
