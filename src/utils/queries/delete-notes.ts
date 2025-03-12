@@ -1,7 +1,7 @@
 'use server';
 
 import { createClient } from '@/utils/supabase/server';
-import { checkAuth } from './auth';
+import { checkAuth } from './server-auth';
 
 export async function deleteNotes(noteId: number): Promise<void> {
     const supabase = await createClient()

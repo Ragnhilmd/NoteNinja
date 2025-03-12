@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { checkAuth } from '@/utils/queries/auth';
+import { checkAuth } from '@/utils/queries/server-auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { Dialog, DialogTrigger, DialogContent} from "@/components/ui/dialog";

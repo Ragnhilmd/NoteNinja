@@ -2,7 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { Group } from '@/utils/supabase/types';
-import { checkAuth } from './auth';
+import { checkAuth } from './server-auth';
 
 interface SupabaseGroupResponse {
   group: {
