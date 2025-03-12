@@ -9,6 +9,7 @@ interface SupabaseNoteResponse {
     name: string;
     content: string;
     created_at: string;
+    slug: string;
     publisher: string;
     profiles: {
         id: string;
@@ -33,6 +34,7 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
                     name,
                     content,
                     created_at,
+                    slug,
                     publisher,
                     profiles!Notes_publisher_fkey (
                         id,
@@ -52,6 +54,7 @@ export async function getNotesByClass(class_id: number): Promise<Note[]> {
             id: response.Notes.id,
             name: response.Notes.name,
             content: response.Notes.content,
+            slug: response.Notes.slug,
             created_at: new Date(response.Notes.created_at),
             publisher: response.Notes.profiles.uname, 
             publisher_id: response.Notes.profiles.id,
@@ -80,6 +83,7 @@ export async function getNoteById(note_id: string): Promise<Note | null> {
                 name,
                 content,
                 created_at,
+                slug,
                 publisher,
                 profiles!Notes_publisher_fkey (
                     id,
@@ -101,6 +105,51 @@ export async function getNoteById(note_id: string): Promise<Note | null> {
             content: data.content,
             created_at: new Date(data.created_at),
             publisher: data.profiles.uname,
+            slug: data.slug,
+        };
+
+        return note;
+
+    } catch (error) {
+        console.error('Unexpected error fetching note:', error);
+        return null;
+    }
+}
+
+
+export async function getNoteBySlug(slug: string): Promise<Note | null> {
+    const supabase = await createClient();
+    try {
+        const { data, error } = await supabase
+            .from('Notes')
+            .select(`
+                id,
+                name,
+                content,
+                created_at,
+                slug,
+                publisher,
+                profiles!Notes_publisher_fkey (
+                    id,
+                    uname
+                )
+            `)
+            .eq('slug', slug)
+            .single();
+
+        if (error) {
+            console.error('Error fetching note:', error);
+            throw new Error(error.message);
+        }
+
+        //ignorer feilmelding
+        const note: Note = {
+            id: data.id,
+            name: data.name,
+            content: data.content,
+            created_at: new Date(data.created_at),
+            publisher: data.profiles.uname,
+            slug: data.slug,
         };
 
         return note;

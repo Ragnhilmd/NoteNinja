@@ -31,6 +31,7 @@ type Timestamp = {
   export interface Note extends BaseId, Timestamp {
     name: string;
     content: string;
+    slug: string;
     publisher: string;
     publisher_id ?: string; 
   }
