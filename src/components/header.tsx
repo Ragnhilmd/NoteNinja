@@ -11,7 +11,7 @@ import { NoteView } from './note-view'
 import { getNoteById } from '@/utils/queries/get-notes'
 import { Note } from '@/utils/supabase/types'
 
-export default function Header() {
+const Header = () => {
     const [isDarkMode, setIsDarkMode] = useState(true)
     const [noteDialog, setNoteDialog] = useState({ isOpen: false, noteId: '' })
     const [selectedNote, setSelectedNote] = useState<Note>()
@@ -79,10 +79,19 @@ export default function Header() {
         <div className='border-b border-border mx-2 mb-4 w-[95%]'></div>
         <Dialog open={noteDialog.isOpen} onOpenChange={(open) => setNoteDialog({ isOpen: open, noteId: '' })}>
             <DialogContent key={noteDialog.noteId} className="max-w-3xl">
-                {selectedNote && <NoteView note={selectedNote} />}
+                {selectedNote && <NoteView 
+                    note={selectedNote}
+                    refresh={async () => {
+                        const note = await getNoteById(noteDialog.noteId)
+                        if (note) setSelectedNote(note)
+                    }}
+                    closeDialog={() => setNoteDialog({ isOpen: false, noteId: '' })}
+                />}
             </DialogContent>
         </Dialog>
         </>
 
     )
 }
+
+export default Header;

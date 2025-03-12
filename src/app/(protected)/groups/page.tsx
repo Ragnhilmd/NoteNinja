@@ -1,23 +1,26 @@
 import { Button } from '@/components/ui/button';
-import { checkAuth } from '@/utils/queries/server-auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { getUserGroups } from '@/utils/queries/get-groups';
 import Link from 'next/link';
 
+
 export default async function GroupsPage() {
-  await checkAuth();
   const groups = await getUserGroups();
+
 
   return (
     <div className="min-h-screen flex flex-col items-center">
       <Header />
+      
+
       <div className="flex gap-2 mt-4">
      
               <CreateGroupForm />
             
       </div>
+
       <main className="p-8 max-w-5xl w-full">
         <h2 className="text-3xl font-semibold mb-4">My Groups</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -42,3 +45,4 @@ export default async function GroupsPage() {
     </div>
   );
 }
+

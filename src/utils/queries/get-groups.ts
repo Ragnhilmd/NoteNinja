@@ -96,4 +96,4 @@ export async function getGroupById(groupId: number): Promise<Group | null> {
     console.error('Unexpected error fetching group:', error);
     return null;
   }
-}
+} 

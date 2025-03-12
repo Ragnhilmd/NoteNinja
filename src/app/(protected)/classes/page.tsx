@@ -18,9 +18,7 @@ export default async function ClassesPage() {
       <Header />
       {profileData.admin && (
         <div className="flex gap-2 mt-4">
-          
               <CreateClassForm />
-      
         </div>
       )}
       <main className="p-8 max-w-5xl w-full">

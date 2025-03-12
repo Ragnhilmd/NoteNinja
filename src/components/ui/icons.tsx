@@ -70,11 +70,13 @@ import {
     ThumbsUp,
     ThumbsDown,
     Clipboard,
+    Star,
   } from "lucide-react";
   
   export type Icon = LucideIcon;
   
   export const Icons = {
+    Star: Star,
     logo: Command,
     pen: Pen,
     home: Home,
