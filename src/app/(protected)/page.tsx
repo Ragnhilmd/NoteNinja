@@ -3,34 +3,58 @@ import { checkAuth } from "@/utils/queries/server-auth";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { getSubjects } from "@/utils/queries/get-subject";
-
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { CreateClassForm } from "@/components/forms/create-class-form"; 
 import { Icons } from "@/components/ui/icons";
 import React from "react";
-
 import Link from "next/link";
 import { getUserGroups } from '@/utils/queries/get-groups';
 import LoadNotesByFavourites from "@/components/favourites-load-notes";
+import { getFavoriteNotes } from "@/utils/queries/get-favorite-notes";
+
+// Add metadata export for better SEO and caching
+export const revalidate = 0; // Disable static caching for this page
+
+// Separate data fetching function for better error handling
+async function getPageData() {
+  try {
+    const [authData, subjects, groups, favoriteNotes] = await Promise.all([
+      checkAuth(),
+      getSubjects(3),
+      getUserGroups(3),
+      getFavoriteNotes()
+    ]);
+    
+    return {
+      profileData: authData.profileData,
+      subjects,
+      groups,
+      favoriteNotes
+    };
+  } catch (error) {
+    console.error('Error fetching page data:', error);
+    throw error;
+  }
+}
+
 export default async function PrivatePage() {
-  const { profileData } = await checkAuth();
-  const subjects = await getSubjects(3);
-  const groups = await getUserGroups(3);
+  const { profileData, subjects, groups, favoriteNotes } = await getPageData();
 
   return (
     <div className="min-h-screen flex flex-col items-center">
       <Header />
       {profileData.admin && (
         <div className="flex gap-2">
-              <CreateClassForm />          
-              <CreateGroupForm />
+          <CreateClassForm />          
+          <CreateGroupForm />
         </div>
       )}
+      
       <main className="p-8 max-w-5xl w-full">
         {/* Favorites Section */}
         <section className="bg-card p-6 rounded-lg border shadow-lg mb-6">
           <h2 className="text-2xl font-semibold">Favorites</h2>
-          <LoadNotesByFavourites />
+          <LoadNotesByFavourites initialNotes={favoriteNotes} />
         </section>
 
         <h2 className="text-3xl font-semibold mb-4">Welcome to NoteNinja</h2>
@@ -88,7 +112,9 @@ export default async function PrivatePage() {
               <div key={group.id} className="bg-card p-6 rounded-lg border shadow-lg text-center">
                 <h3 className="text-2xl font-semibold">{group.name}</h3>
                 <p className="text-lg my-4">{group.description}</p>
+                <Link href={`/groups/${group.id}`}>
                   <Button className="w-full">View group</Button>
+                </Link>
               </div>
             ))
           ) : (
