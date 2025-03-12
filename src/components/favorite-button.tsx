@@ -1,6 +1,3 @@
-// knapp som er stjerne, blir gul når du trykker på den
-
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -9,15 +6,15 @@ import { toggleFavourite, fetchFavouriteStatus } from "@/utils/queries/toggle-fa
 
 interface FavouriteButtonProps {
   noteId: number;
+  onToggle?: () => void; // 🔥 Add onToggle prop to notify parent components
 }
 
-const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId }) => {
+const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId, onToggle }) => {
   const StarComponent = Icons["Star"];
   const [isFavourite, setIsFavourite] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-
     async function fetchStatus() {
       try {
         const status = await fetchFavouriteStatus(noteId);
@@ -32,10 +29,10 @@ const FavouriteButton: React.FC<FavouriteButtonProps> = ({ noteId }) => {
   }, [noteId]);
 
   async function handleToggleFavourite() {
-
     try {
       const newStatus = await toggleFavourite(noteId);
       setIsFavourite(newStatus);
+      if (onToggle) onToggle(); // 🔥 Trigger UI refresh in parent component
     } catch (error) {
       console.error("Error toggling favourite:", error);
     }
