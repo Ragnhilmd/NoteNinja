@@ -7,7 +7,7 @@ import { createComment } from "@/utils/queries/create-comment";
 
 interface CommentAreaProps {
   className?: string;
-  note_id: String;
+  note_id: string;
   comment_ID: number;
 }
 

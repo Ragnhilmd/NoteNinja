@@ -3,7 +3,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { revalidatePath } from "next/cache";
 
-export async function createComment(commentContent: string, note_id: String) {
+export async function createComment(commentContent: string, note_id: string) {
   const supabase = await createClient();
 
   try {

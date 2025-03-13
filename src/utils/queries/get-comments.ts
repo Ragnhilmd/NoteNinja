@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/supabase/server";
 
-export async function fetchComments(note_id: any) {
+export async function fetchComments(note_id: string) {
   const supabase = await createClient();
 
   try {
