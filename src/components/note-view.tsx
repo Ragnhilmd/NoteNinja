@@ -18,11 +18,6 @@ import CommentDisplay from "./comment-display";
 // }
 
 
-
-interface NoteViewProps {
-  note: Note;
-}
-
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
   const [open, setOpen] = React.useState(true);
