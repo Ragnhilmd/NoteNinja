@@ -1,9 +1,8 @@
 import { ScrollArea } from "@radix-ui/react-scroll-area";
-import { cn } from "@/lib/utils";
 
 import { fetchComments } from "@/utils/queries/get-comments";
 import React, { useEffect, useState } from "react";
-import { Comment } from "@/utils/supabase/types";
+import { Comment, RawComment } from "@/utils/supabase/types";
 
 interface CommentDisplayProps {
   noteId: string;
@@ -18,7 +17,7 @@ const CommentDisplay: React.FC<CommentDisplayProps> = ({ noteId }) => {
       try {
         const fetchedComments = await fetchComments(noteId);
 
-        const normalizedComments: Comment[] = fetchedComments.map((c: any) => ({
+        const normalizedComments: Comment[] = fetchedComments.map((c: RawComment) => ({
           comment_ID: c.comment_ID,
           created_at: new Date(c.created_at),
           kommentar: c.kommentar,

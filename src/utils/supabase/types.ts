@@ -43,7 +43,14 @@ export interface Comment{
   note_id: string;
   profiles: CommentProfile;
 }
-
+export interface RawComment {
+  comment_ID: string;
+  created_at: string; // Typically returned as an ISO string from the database
+  kommentar: string;
+  note_id: string;
+  author: string;
+  profiles: CommentProfile[] | CommentProfile;
+}
 export interface CommentProfile {
   id: string;
   uname: string;
