@@ -45,8 +45,8 @@ export interface Comment{
 }
 
 export interface CommentProfile {
-  id: String;
-  uname: String;
+  id: string;
+  uname: string;
 }
 
 // Group related types
