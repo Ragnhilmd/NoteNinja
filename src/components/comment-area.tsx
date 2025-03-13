@@ -8,10 +8,9 @@ import { createComment } from "@/utils/queries/create-comment";
 interface CommentAreaProps {
   className?: string;
   note_id: string;
-  comment_ID: number;
 }
 
-function CommentArea({ className, note_id, comment_ID }: CommentAreaProps) {
+function CommentArea({ className, note_id}: CommentAreaProps) {
   // State to store the comment text
   const [comment, setComment] = useState("");
 

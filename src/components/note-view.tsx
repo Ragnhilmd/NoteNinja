@@ -90,7 +90,7 @@ async function handleDelete(noteId:number) {
     </Dialog>
     <div className="mt-1">
       <p className="text-lg mb-1">Comments</p>
-      <CommentArea className="max-w-md mt-1" note_id={note.id} comment_ID={0}/>
+      <CommentArea className="max-w-md mt-1" note_id={note.id}/>
       <CommentDisplay noteId={note.id} />
     </div>
     </>
