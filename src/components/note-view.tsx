@@ -9,7 +9,8 @@ import { deleteNotes } from '@/utils/queries/delete-notes';
 import { Button } from '@/components/ui/button';
 import { Trash2, Pencil } from 'lucide-react';
 import { ScrollArea } from "@/components/ui/scroll-area";
-
+import { CommentArea } from "./comment-area";
+import CommentDisplay from "./comment-display";
 
 
 // interface NoteViewProps {
@@ -18,7 +19,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 
 
-
+interface NoteViewProps {
+  note: Note;
+}
 
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
@@ -55,40 +58,46 @@ async function handleDelete(noteId:number) {
 }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    
+    <><Dialog open={open} onOpenChange={setOpen}>
       <DialogHeader>
         <div className='flex items-center gap-8'>
           <DialogTitle>{note.name}</DialogTitle>
-          { note.publisher_id == userId ? (
-                    <div>
-                       <Dialog>
-                                            <DialogTrigger asChild>
-                                              <Button variant="outline">
-                                                <Pencil />
-                                                </Button>
-                                            </DialogTrigger>
-                                            <DialogContent>
-                                              <DialogTitle></DialogTitle>
-                                              <EditNoteForm noteId={Number(note.id)} refresh={refresh}/>
-                                            </DialogContent>
-                                          </Dialog>
-                      <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}>< Trash2 /></Button>
-                    </div>
-                ) : (<span></span>)}
-          </div>
+          {note.publisher_id == userId ? (
+            <div>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline">
+                    <Pencil />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogTitle></DialogTitle>
+                  <EditNoteForm noteId={Number(note.id)} refresh={refresh} />
+                </DialogContent>
+              </Dialog>
+              <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}><Trash2 /></Button>
+            </div>
+          ) : (<span></span>)}
+        </div>
         
         <DialogDescription>
           Created by {note.publisher}
         </DialogDescription>
-       
       </DialogHeader>
-      <div className="mt-4">
+      <div className="mt-1">
         <div className="prose max-w-none">
-          <ScrollArea className='h-96'>
+          <ScrollArea className='h-65'>
             {note.content}
-            </ScrollArea>
+          </ScrollArea>
         </div>
-      </div> 
+      </div>
     </Dialog>
+    <div className="mt-1">
+      <p className="text-lg mb-1">Comments</p>
+      <CommentArea className="max-w-md mt-1" note_id={note.id} comment_ID={0}/>
+      <CommentDisplay noteId={note.id} />
+    </div>
+    </>
   );
 }
