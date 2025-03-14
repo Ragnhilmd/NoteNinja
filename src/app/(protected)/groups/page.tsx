@@ -3,6 +3,7 @@ import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { CreateGroupForm } from "@/components/forms/create-group-form";
 import { getUserGroups } from '@/utils/queries/get-groups';
+import Link from 'next/link';
 
 
 export default async function GroupsPage() {
@@ -28,9 +29,11 @@ export default async function GroupsPage() {
               <div key={group.id} className="bg-card p-6 rounded-lg border shadow-lg text-center">
                 <h3 className="text-2xl font-semibold">{group.name}</h3>
                 <p className="text-lg my-4">{group.description}</p>
+                <Link href={`/groups/${group.id}`}>
                 <Button className="w-full">
                   View group
                 </Button>
+                </Link>
               </div>
             ))
           ) : (

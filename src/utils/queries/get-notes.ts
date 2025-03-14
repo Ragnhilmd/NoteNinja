@@ -159,3 +159,50 @@ export async function getNoteBySlug(slug: string): Promise<Note | null> {
         return null;
     }
 }
+
+export async function getNotesByGroup(group_id: number): Promise<Note[]> {
+    const supabase = await createClient();
+
+    try {
+        const { userData } = await checkAuth();
+        if (!userData?.user) {
+            return [];
+        }
+
+        const { data, error } = await supabase
+            .from('GroupNotes')
+            .select(`
+                Notes (
+                    id,
+                    name,
+                    content,
+                    created_at,
+                    publisher,
+                    profiles!Notes_publisher_fkey (
+                        id,
+                        uname
+                    )
+                )
+            `)
+            .eq('group_id', group_id);
+
+        if (error) {
+            console.error('Error fetching notes:', error);
+            throw new Error(error.message);
+        }
+
+        const notes = (data as unknown as { Notes: SupabaseNoteResponse }[]).map((response) => ({
+            id: response.Notes.id,
+            name: response.Notes.name,
+            content: response.Notes.content,
+            created_at: new Date(response.Notes.created_at),
+            publisher: response.Notes.profiles.uname,
+            publisher_id: response.Notes.profiles.id,
+        }));
+
+        return notes;
+    } catch (error) {
+        console.error('Unexpected error fetching notes:', error);
+        return [];
+    }
+}
