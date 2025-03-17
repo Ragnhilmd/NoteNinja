@@ -9,10 +9,19 @@ import { deleteNotes } from '@/utils/queries/delete-notes';
 import { Button } from '@/components/ui/button';
 import { Trash2, Pencil, Share } from 'lucide-react';
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { CommentArea } from "./comment-area";
+import CommentDisplay from "./comment-display";
+
+
+// interface NoteViewProps {
+//   note: Note;
+// }
+
 
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(true);
   const supabase = createClient()
 
   React.useEffect(() => {
@@ -42,6 +51,7 @@ async function handleDelete(noteId:number) {
       console.error('Error deleting note (class-load-notes)', error);
   }
 }
+
 function handleShare(slug:string): void {
   const url = process.env.NEXT_PUBLIC_SITE_URL + "/notes/" + slug;
   navigator.clipboard.writeText(url)
@@ -55,41 +65,37 @@ function handleShare(slug:string): void {
 }
 
   return (
+    
     <>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogHeader>
         <div className='flex items-center gap-8'>
           <DialogTitle>{note.name}</DialogTitle>
-            { note.publisher_id == userId ? (
-              <div>
-                  <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-                    <DialogTrigger asChild>
-                      <Button 
-                      variant="ghost"
-                      >
-                        <Pencil />
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogTitle></DialogTitle>
-                      <EditNoteForm noteId={Number(note.id)} refresh={() => {
-                        refresh();
-                        setEditDialogOpen(false);
-                      }}/>
-                    </DialogContent>
-                  </Dialog>
-                <Button 
-                variant="ghost" 
-                onClick={() => handleShare(note.slug)}>
-                  <Share />
-                </Button>
-                <Button 
-                variant="ghost" 
-                onClick={() => handleDelete(parseInt(note.id))}>
-                  < Trash2 />
-                </Button>
-              </div>
-            ) : (<span></span>)}
-          </div>
+          {note.publisher_id == userId ? (
+            <div>
+              <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button variant="ghost">
+                    <Pencil />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogTitle></DialogTitle>
+                  <EditNoteForm noteId={Number(note.id)} refresh={() => {
+                    refresh();
+                    setEditDialogOpen(false);
+                  }} />
+                </DialogContent>
+              </Dialog>
+              <Button variant="ghost" onClick={() => handleShare(note.slug)}>
+                <Share />
+              </Button>
+              <Button variant="ghost" onClick={() => handleDelete(parseInt(note.id))}>
+                <Trash2 />
+              </Button>
+            </div>
+          ) : (<span></span>)}
+        </div>
         
         <DialogDescription>
           Created by {note.publisher}
@@ -101,7 +107,13 @@ function handleShare(slug:string): void {
             {note.content}
           </ScrollArea>
         </div>
-      </div> 
+      </div>
+    </Dialog>
+    <div className="mt-1">
+      <p className="text-lg mb-1">Comments</p>
+      <CommentArea className="max-w-md mt-1" note_id={note.id}/>
+      <CommentDisplay noteId={note.id} />
+    </div>
     </>
   );
 }
