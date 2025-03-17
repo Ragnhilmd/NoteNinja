@@ -21,6 +21,7 @@ import CommentDisplay from "./comment-display";
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(true);
   const supabase = createClient()
 
   React.useEffect(() => {
@@ -50,6 +51,7 @@ async function handleDelete(noteId:number) {
       console.error('Error deleting note (class-load-notes)', error);
   }
 }
+
 function handleShare(slug:string): void {
   const url = process.env.NEXT_PUBLIC_SITE_URL + "/notes/" + slug;
   navigator.clipboard.writeText(url)
@@ -65,24 +67,32 @@ function handleShare(slug:string): void {
   return (
     
     <>
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogHeader>
         <div className='flex items-center gap-8'>
           <DialogTitle>{note.name}</DialogTitle>
           {note.publisher_id == userId ? (
             <div>
-              <Dialog>
+              <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="ghost">
                     <Pencil />
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
                   <DialogTitle></DialogTitle>
-                  <EditNoteForm noteId={Number(note.id)} refresh={refresh} />
+                  <EditNoteForm noteId={Number(note.id)} refresh={() => {
+                    refresh();
+                    setEditDialogOpen(false);
+                  }} />
                 </DialogContent>
               </Dialog>
-              <Button variant="destructive" onClick={() => handleDelete(parseInt(note.id))}><Trash2 /></Button>
+              <Button variant="ghost" onClick={() => handleShare(note.slug)}>
+                <Share />
+              </Button>
+              <Button variant="ghost" onClick={() => handleDelete(parseInt(note.id))}>
+                <Trash2 />
+              </Button>
             </div>
           ) : (<span></span>)}
         </div>
@@ -91,9 +101,9 @@ function handleShare(slug:string): void {
           Created by {note.publisher}
         </DialogDescription>
       </DialogHeader>
-      <div className="mt-1">
+      <div className="mt-4">
         <div className="prose max-w-none">
-          <ScrollArea className='h-65'>
+          <ScrollArea className='h-96'>
             {note.content}
           </ScrollArea>
         </div>
