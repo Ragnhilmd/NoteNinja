@@ -15,28 +15,35 @@ interface LoadNotesByFavouritesProps {
     refresh?: () => void;
 }
 
-export default function LoadNotesByFavourites({ initialNotes = [], refresh = () => {} }: LoadNotesByFavouritesProps) {
+export default function LoadNotesByFavourites({ initialNotes = [], refresh }: LoadNotesByFavouritesProps) {
     const [notes, setNotes] = React.useState<Note[]>(initialNotes);
     const [openNoteId, setOpenNoteId] = React.useState<number | null>(null);
-    const [isLoading, setIsLoading] = React.useState(!initialNotes.length);
+    const [isLoading, setIsLoading] = React.useState(initialNotes.length === 0);
+    const hasFetched = React.useRef(false);
 
-    async function fetchNotes() {
+    const fetchNotes = React.useCallback(async () => {
         try {
             setIsLoading(true);
             const data = await getFavoriteNotes();
-            setNotes(data);
+
+            if (data.length > 0) {
+                setNotes(data);
+            } else {
+                setNotes([]); 
+            }
         } catch (error) {
             console.error("Error fetching notes", error);
         } finally {
             setIsLoading(false);
         }
-    }
+    }, []);
 
     React.useEffect(() => {
-        if (!initialNotes.length) {
+        if (initialNotes.length === 0 && !hasFetched.current) {
+            hasFetched.current = true;
             fetchNotes();
         }
-    }, [initialNotes, refresh]);
+    }, [initialNotes, fetchNotes, refresh]); 
 
     if (isLoading) {
         return (
@@ -76,7 +83,12 @@ export default function LoadNotesByFavourites({ initialNotes = [], refresh = () 
                             </div>
                         ))
                     ) : (
-                        <p className="text-center text-gray-500 col-span-2">No favorite notes found.</p>
+                        <div className="flex flex-col items-center justify-center h-full">
+                            <p className="text-center text-gray-500">You have no favorite notes yet.</p>
+                            <Button variant="outline" className="mt-4" onClick={fetchNotes}>
+                                Refresh
+                            </Button>
+                        </div>
                     )}
                 </div>
             </ScrollArea>
