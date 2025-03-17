@@ -3,7 +3,7 @@ import { checkAuth } from '@/utils/queries/server-auth';
 import Header from '@/components/header';
 import Footer from "@/components/footer";
 import { getSubjects } from '@/utils/queries/get-subject';
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+
 import { CreateClassForm } from "@/components/forms/create-class-form";
 import { Icons } from "@/components/ui/icons";
 import Link from 'next/link';
@@ -18,16 +18,7 @@ export default async function ClassesPage() {
       <Header />
       {profileData.admin && (
         <div className="flex gap-2 mt-4">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline">
-                Create a new class
-                </Button>
-            </DialogTrigger>
-            <DialogContent>
               <CreateClassForm />
-            </DialogContent>
-          </Dialog>
         </div>
       )}
       <main className="p-8 max-w-5xl w-full">

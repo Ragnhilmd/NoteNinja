@@ -7,7 +7,7 @@ import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { EditNoteForm } from "./forms/edit-note-form";
 import { deleteNotes } from '@/utils/queries/delete-notes';
 import { Button } from '@/components/ui/button';
-import { Trash2, Pencil } from 'lucide-react';
+import { Trash2, Pencil, Share } from 'lucide-react';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { CommentArea } from "./comment-area";
 import CommentDisplay from "./comment-display";
@@ -20,9 +20,8 @@ import CommentDisplay from "./comment-display";
 
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
-  const [open, setOpen] = React.useState(true);
+  const [editDialogOpen, setEditDialogOpen] = React.useState(false);
   const supabase = createClient()
-
 
   React.useEffect(() => {
     async function fetchUserData() {
@@ -51,10 +50,22 @@ async function handleDelete(noteId:number) {
       console.error('Error deleting note (class-load-notes)', error);
   }
 }
+function handleShare(slug:string): void {
+  const url = process.env.NEXT_PUBLIC_SITE_URL + "/notes/" + slug;
+  navigator.clipboard.writeText(url)
+    .then(() => {
+      alert("Link copied to clipboard!");
+    })
+    .catch((err) => {
+      console.error('Failed to copy link:', err);
+      alert("Failed to copy link to clipboard");
+    });
+}
 
   return (
     
-    <><Dialog open={open} onOpenChange={setOpen}>
+    <>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogHeader>
         <div className='flex items-center gap-8'>
           <DialogTitle>{note.name}</DialogTitle>
