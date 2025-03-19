@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { login, signup } from "@/app/(public)/login/actions"
 import { useState } from "react"
-import { Checkbox } from "../ui/checkbox"
+//import { Checkbox } from "../ui/checkbox"
 
 export function LoginForm({
   className,
@@ -126,10 +126,10 @@ export function LoginForm({
                     required
                   />
                 </div>
-                <div className="flex items-start gap-2">
+                {/* <div className="flex items-start gap-2">
                   <Checkbox id="admin" name="admin" />
                   <Label htmlFor="admin">Admin</Label>
-                </div>
+                </div> */}
                 <Button formAction={signup} variant="outline" className="w-full">
                   Sign up
                 </Button>

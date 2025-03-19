@@ -21,8 +21,9 @@ import CommentDisplay from "./comment-display";
 export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: () => void; closeDialog: () => void} ) {
   const [userId, setUserId] = React.useState("");
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+  const [isAdmin, setIsAdmin] = React.useState(false);
   const [isOpen, setIsOpen] = React.useState(true);
-  const supabase = createClient()
+  const supabase = createClient();
 
   React.useEffect(() => {
     async function fetchUserData() {
@@ -35,6 +36,19 @@ export function NoteView({ note, refresh, closeDialog }: {note: Note; refresh: (
       }
 
       setUserId(authData.user.id);
+
+      const { data: profileData, error: profileError } = await supabase
+      .from("profiles")
+      .select("admin")
+      .eq('id', authData.user.id)
+      .single();
+
+      if (profileError) {
+        console.error("Error fetching user profile:", profileError);
+        return;
+      }
+
+      setIsAdmin(profileData ? profileData.admin == true : false)
       
       
     }
@@ -72,28 +86,31 @@ function handleShare(slug:string): void {
         <div className='flex items-center gap-8'>
           <DialogTitle>{note.name}</DialogTitle>
           {note.publisher_id == userId ? (
-            <div>
-              <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button variant="ghost">
-                    <Pencil />
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogTitle></DialogTitle>
-                  <EditNoteForm noteId={Number(note.id)} refresh={() => {
-                    refresh();
-                    setEditDialogOpen(false);
-                  }} />
-                </DialogContent>
-              </Dialog>
+            <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="ghost">
+                <Pencil />
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogTitle></DialogTitle>
+              <EditNoteForm noteId={Number(note.id)} refresh={() => {
+                refresh();
+                setEditDialogOpen(false);
+              }} />
+            </DialogContent>
+          </Dialog>
+          ) : (<></>)}
+          {note.publisher_id == userId || isAdmin ? (
+            <>
+              
               <Button variant="ghost" onClick={() => handleShare(note.slug)}>
                 <Share />
               </Button>
               <Button variant="ghost" onClick={() => handleDelete(parseInt(note.id))}>
                 <Trash2 />
               </Button>
-            </div>
+            </>
           ) : (<span></span>)}
         </div>
         

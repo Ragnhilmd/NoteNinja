@@ -14,6 +14,16 @@ interface SupabaseGroupResponse {
   };
 }
 
+interface SupabaseGroupResponse2 {
+
+    id: string;
+    name: string;
+    description: string;
+    created_at: string;
+    created_by: string;
+
+}
+
 export async function getUserGroups(limit?: number): Promise<Group[]> {
   const supabase = await createClient();
   
@@ -24,7 +34,8 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
     }
     const limitValue = limit ?? 9; 
 
-    const { data, error } = await supabase
+    if(profileData.admin == false){
+      const { data, error } = await supabase
       .from('Members')
       .select(`
         group:Groups (
@@ -49,9 +60,40 @@ export async function getUserGroups(limit?: number): Promise<Group[]> {
       description: response.group.description,
       created_at: new Date(response.group.created_at),
       created_by: response.group.created_by,
+      
     }));
 
-    return groups;
+    return groups
+    }else{
+      const { data, error } = await supabase
+      .from("Groups")
+      .select(`
+          id,
+          name,
+          description,
+          created_at,
+          created_by
+      `)
+
+      if (error) {
+        console.error('Error fetching groups:', error);
+        throw new Error(error.message);
+      }
+
+      const groups = (data as unknown as SupabaseGroupResponse2[]).map((response) => ({
+        id: response.id,
+        name: response.name,
+        description: response.description,
+        created_at: new Date(response.created_at),
+        created_by: response.created_by,
+        
+      }));
+
+      return groups
+    }
+    
+
+
   } catch (error) {
     console.error('Unexpected error fetching groups:', error);
     return [];

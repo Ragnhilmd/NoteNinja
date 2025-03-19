@@ -9,7 +9,7 @@ export async function getSubjects(limit?: number) {
   try {
     const { data, error } = await supabase
       .from('Classes')
-      .select('id, name, class_code, description, icon, icon')
+      .select('id, name, class_code, description, icon, icon, active')
       .limit(limitValue);
 
     if (error) {

@@ -74,9 +74,9 @@ export default function ProfileUpdateForm() {
   };
 
   // Handle checkbox toggle
-  const handleCheckboxChange = () => {
-    setFormState({ ...formState, admin: !formState.admin });
-  };
+  // const handleCheckboxChange = () => {
+  //   setFormState({ ...formState, admin: !formState.admin });
+  // };
 
   // Submit function (direct Supabase update)
   const updateProfile = async (e: React.FormEvent) => {
@@ -123,10 +123,10 @@ export default function ProfileUpdateForm() {
               <Label htmlFor="lastName">Last Name</Label>
               <Input id="lastName" name="lastName" type="text" value={formState.lastName} onChange={handleChange} required />
             </div>
-            <div className="flex items-center gap-2">
+            {/* <div className="flex items-center gap-2">
               <input id="admin" type="checkbox" checked={formState.admin} onChange={handleCheckboxChange} />
               <Label htmlFor="admin">Admin</Label>
-            </div>
+            </div> */}
             <Button type="submit" variant="outline" className="w-full">Save</Button>
             <Link href="/">
                 <Button variant="outline" className="w-full">
