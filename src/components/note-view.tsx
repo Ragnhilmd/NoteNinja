@@ -120,7 +120,7 @@ function handleShare(slug:string): void {
       </DialogHeader>
       <div className="mt-4">
         <div className="prose max-w-none">
-          <ScrollArea className='h-96'>
+          <ScrollArea className='h-[150px]'>
             {note.content}
           </ScrollArea>
         </div>
